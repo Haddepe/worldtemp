@@ -847,6 +847,20 @@ Lot G : n° 69 ; lot R5a (2026-10-31) : n° 70, 71 ; lot R5b (2026-11-01) : n° 
 
 ## 9. État actuel & prochaine action
 
+### 2026-11-22 (2) — Bilan des moteurs : impressions Google × 4, index Bing de 5 à 19 URLs
+
+- **Google Search Console** (connecteur), 28 jours au 2026-11-22 : **999 impressions, 29 clics, position ≈ 48** (contre 252 / 12 / ≈ 56 au bilan du 2026-11-07). Saut visible à partir du **13 novembre** : 48 à 86 impressions par jour, contre ≈ 16 avant. Comparaison des quinzaines 24 oct.–7 nov. et 8–21 nov., par page : `/temperature-map/` 131 → 340 impressions (position stable ≈ 65, 2 clics), `/arctic-temperature-map/` 22 → 90 (position 57 → 31), `/humidity-map/` 20 → 88 (30 → 11,5), `/cloud-map/` 12 → 38 (57 → 11, 3 clics), `/air-quality-map/` 6 → 10 (70 → 14, 4 clics), `/europe-heatwave-map/` 6 → 29 ; l'accueil remonte sur la requête « globelayers » (position 1). Pages forêt : 1 à 7 impressions. Pays (14 jours) : États-Unis 158 impressions, Inde 40, Allemagne 29, Brésil 20, Bangladesh 15.
+- **Bing Webmaster** (connecteur) : index passé de **5 à 19 URLs** entre le 2026-10-31 et le 2026-11-21, exploration sans erreur. Les pages renvoyées le 2026-11-07 ont été explorées : `/temperature-map/` (8 nov.), `/wind-map/` (14 nov.), `/deforestation-map/` (15 nov.), `/snow-map/` (22 nov.). `/rain-map/` n'avait toujours pas été découverte : **renvoyée seule** par `submit_url`. L'accueil continue de progresser : **430 impressions et 27 clics** la semaine du 13 novembre (position ≈ 6) ; les premières pages internes apparaissent (`/borneo-deforestation-map/` 8 impressions et 1 clic, `/cloud-map/` 9, `/arctic-temperature-map/` 5).
+- **Aucun code modifié** ; tests non relancés (rien à tester).
+- **Prochaine action :** vers le 2026-12-06, vérifier que `/rain-map/` est explorée par Bing et que la hausse Google du 13 novembre tient. Ensuite, chantier au choix : P2 (rotation automatique) ou lot de dettes (n° 74, 65, 72).
+
+### 2026-11-22 — Audit Cloudflare Observability : aucun impact de la tarification au volume
+
+- **Déclencheur :** mail Cloudflare du passage d'Observability (Workers Logs/Traces, R2 Data Access Logs, AI Gateway…) à une tarification au volume le **2026-12-01** : Free = 0,5 Go ingéré par jour, rétention 7 jours, ingestion suspendue au-delà, aucun dépassement facturé ; Paid = 50 Go et 10–12 Go-mois inclus, puis 0,25 $/Go et 0,10 $/Go-mois ([pricing](https://developers.cloudflare.com/observability/pricing/)).
+- **Audit (API Cloudflare) :** compte sur le **plan gratuit** (cohérent avec §2 et §5 ; lecture des abonnements refusée en 403, à confirmer au besoin dans Billing → Subscriptions) ; `worldtemp` (assets statiques) sans observability ; `worldtemp-cron` journaux activés (échantillonnage 1), traces désactivées ; ni Logpush, ni R2 Data Access Logs, ni AI Gateway. Volume mesuré du 15 au 22 nov. : **304 événements en 7 jours, 640–790 octets chacun, soit ≈ 35 Ko/jour (≈ 0,007 % du quota gratuit)**. Cloudflare Web Analytics n'est pas concerné.
+- **Aucun code ni réglage modifié** ; tests non relancés (rien à tester).
+- **Prochaine action :** bilan Bing (23 URLs renvoyées) et impressions Google, prévu vers le 2026-11-21 et pas encore fait ; ensuite P2 (rotation automatique) ou dettes.
+
 ### 2026-11-07 (2) — Lot R5c zoom forêt profond : niveau 9 partout sur Hugging Face, prêt à merger
 
 - **Conception** `docs/superpowers/specs/2026-11-07-forest-deep-zoom-design.md` et **plan** `docs/superpowers/plans/2026-11-07-forest-deep-zoom.md` (7 tâches, subagent-driven, ledger `.superpowers/sdd/2026-11-07-forest-deep-zoom/`) : zoom partout, budget zéro, niveau 9 + sur-zoom, remontée en quittant Forest, téléphone comme ordinateur (décisions utilisateur, §5).
@@ -2019,7 +2033,9 @@ git rapporte le fichier entier comme modifié.
 
 ---
 
-**Dernière mise à jour :** 2026-11-07 (**lot R5c zoom forêt profond mergé `dc85b0c`** — niveau 9 partout, 266 archives WTPK (15,92 Go) sur Hugging Face, manifeste R2 étendu de `deep` ; 919 vitest + 405 pytest, bundle 197,09 Ko gzip)
+**Dernière mise à jour :** 2026-11-22 (**bilan des moteurs** — Google : 999 impressions et 29 clics sur 28 jours, saut à partir du 13 nov. ; Bing : index de 5 à 19 URLs, `/rain-map/` renvoyée ; aucun code modifié)
+**Entrée précédente :** 2026-11-22 (**audit Cloudflare Observability** — tarification au volume du 2026-12-01 sans impact : plan gratuit, ≈ 35 Ko/jour de journaux `worldtemp-cron` contre 0,5 Go/jour inclus ; aucun code modifié)
+**Entrée précédente :** 2026-11-07 (**lot R5c zoom forêt profond mergé `dc85b0c`** — niveau 9 partout, 266 archives WTPK (15,92 Go) sur Hugging Face, manifeste R2 étendu de `deep` ; 919 vitest + 405 pytest, bundle 197,09 Ko gzip)
 **Entrée précédente :** 2026-11-07 (**bilan des moteurs** — Google 25/25 URLs indexées, ≈ 16 impressions/jour ; Bing 5 URLs indexées, 23 URLs renvoyées)
 **Entrée précédente :** 2026-11-01 (**lot R5b forêt mergé `47af1b3`** — couche Forest Hansen v1.12 en tuiles, 4 pages, déployée)
 **Entrée précédente :** 2026-11-01 (**lot R5b forêt prêt à merger sur `feat/forest`** — couvert 2000 ≥ 30 % + pertes 2001–2024 Hansen v1.12 en tuiles (21 086, 3,795 Go), 4 pages ; 881 vitest + 392 pytest, bundle 195,28 Ko gzip ; merge en attente de l'accord utilisateur)
