@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { DATA_BASE_URL, FOREST_TILES_BASE_URL, LABELS_REFRESH_MS, REFRESH_MS, STALE_RUN_AFTER_MS, TILES_BASE_URL } from "./config";
+import { sampleSource } from "./data/sampling";
 import { CACHED_LAYERS, FRAME_CONCURRENCY, FrameSet, Limiter, RETRY_AFTER_MS, loadScalarFrame, loadWindFrame, type ScalarFrame } from "./data/frames";
 import { ManifestLoader, browserDeps, isRunStale } from "./data/loader";
 import type { Forecast, ForecastEntry, Grid } from "./data/manifest";
@@ -18,7 +19,7 @@ import {
   availableLayerIds, availableModes, failureFallback, layerIdsBeforeManifest, menuEntries, menuKey, menuTarget, orderedLayers, parseLayerParam,
 } from "./layers/select";
 import { pagePath, type PageDef, type PageView } from "./pages/registry";
-import { bootAwaitsForest, pageAfterLayerChange, pageAfterModeChange, pageDefaultsSearch, pageForPath, searchForPageChange, searchForPageState, searchWithShownView } from "./pages/route";
+import { bootAwaitsForest, pagePinAction, pageAfterLayerChange, pageAfterModeChange, pageDefaultsSearch, pageForPath, searchForPageChange, searchForPageState, searchWithShownView } from "./pages/route";
 import { buildForestLut, buildLut, createLutTexture } from "./render/colormap";
 import { FLY_DISTANCE, Flight, climbTarget } from "./render/fly";
 import { FrameTextures } from "./render/frame-textures";
@@ -41,7 +42,7 @@ import { type TimelineHold, fallbackFrames, framePair, loadOrder, nearestFrame, 
 import { createDialog } from "./ui/about";
 import { createCaptureMenu } from "./ui/capture-menu";
 import { createDrawer } from "./ui/drawer";
-import { formatBanner, formatWhen, legendNote } from "./ui/format";
+import { formatBanner, formatReading, formatWhen, legendNote, liveLineText } from "./ui/format";
 import { createLayersMenu } from "./ui/layers-menu";
 import { locate } from "./ui/locate";
 import { createModeSwitch } from "./ui/modes";
@@ -236,6 +237,18 @@ async function boot(): Promise<void> {
     tooltip.update(sceneHandle.camera, canvas.clientWidth, canvas.clientHeight);
   });
 
+  /** Épingle de page (lot H) : posée en arrivant sur une page qui en a une, levée en la quittant si
+   * elle est toujours là ; jamais écrite dans l'URL. La bulle n'affiche que le nom tant que la
+   * couche n'est pas arrivée. */
+  const syncPagePin = (p: PageDef): void => {
+    const a = pagePinAction(tooltip.pinOrigin(), p);
+    if (a.clear) tooltip.setReading(null, "pin");
+    if (a.set) tooltip.setReading(a.set, "pin");
+    tooltip.update(sceneHandle.camera, canvas.clientWidth, canvas.clientHeight);
+    sceneHandle.requestRender();
+  };
+  syncPagePin(page);
+
   let tilesReady = false;
   let fallback: THREE.Texture | null = null;
   const loadTiles = async () => {
@@ -420,6 +433,7 @@ async function boot(): Promise<void> {
     page = next;
     summary.show(page, windNoticeFor(page));
     drawer.setCurrent(page);
+    syncPagePin(page);
   };
   /** Vent demandé et disponible : ses échéances sont voulues et son champ suit le curseur. */
   let windActive = false;
@@ -769,6 +783,10 @@ async function boot(): Promise<void> {
         globe.setLayer(tex.a, m.grid.width, m.grid.height, tex.b, f);
         const data: TooltipData = { def, a: fa.values, b: fb?.values ?? null, f, grid: m.grid, encoding: entry.encoding };
         tooltip.setData(data);
+        if (page.pin) {
+          const pin = page.pin;
+          summary.setLive(liveLineText(pin, page.layer, def.id, sampleSource(data, pin.lon, pin.lat), (v) => formatReading(def, v), s.mode));
+        }
         const now = performance.now();
         if (!s.playing || now - lastLabelsPush >= LABELS_REFRESH_MS) {
           geo.setValueSource(data, true);
@@ -865,6 +883,7 @@ async function boot(): Promise<void> {
         forestLegendShown = true;
       }
       tooltip.setData(null);
+      summary.setLive(null);
       geo.setValueSource(null);
       applyTime();
       return;
@@ -1081,6 +1100,7 @@ async function boot(): Promise<void> {
     }
     summary.show(p, pageNotice(p, location.search));
     drawer.setCurrent(p);
+    syncPagePin(p);
   };
   navigate = (target) => {
     const url = pagePath(target) + searchWithShownView(searchForPageChange(location.search), page, target, shownView);

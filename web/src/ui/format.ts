@@ -1,5 +1,7 @@
 import { encode, type Encoding } from "../data/encoding";
 import type { LayerDef } from "../layers/registry";
+import type { PagePin } from "../pages/registry";
+import type { CursorMode } from "../time/cursor";
 import { STRINGS } from "../i18n";
 import { rangeStops } from "../render/colormap";
 import { HOUR_MS } from "../time/timeline";
@@ -164,4 +166,26 @@ export function formatWind(u: number, v: number): string {
   const kmh = Math.round(3.6 * Math.hypot(u, v));
   if (kmh < 1) return STRINGS.wind.calm;
   return `${STRINGS.wind.label} ${kmh} km/h ${compassPoint(windDirection(u, v))}`;
+}
+
+/** Ligne live du résumé d'une page à épingle (lot H) : « North Pole, right now: −31 °C » ; hors
+ * direct, « at the selected time » (la frise est sur un autre instant). */
+export function pinLine(name: string, value: string, mode: CursorMode): string {
+  return `${name}, ${mode === "live" ? STRINGS.pages.pinLive : STRINGS.pages.pinFixed}: ${value}`;
+}
+
+/**
+ * Texte de la ligne live (lot H) : `null` sans épingle, si la couche affichée (`defId`) n'est pas
+ * celle de la page, ou sans valeur finie au point épinglé ; sinon `pinLine`.
+ */
+export function liveLineText(
+  pin: PagePin | undefined,
+  pageLayer: string | null,
+  defId: string | null,
+  value: number | null,
+  fmt: (v: number) => string,
+  mode: CursorMode,
+): string | null {
+  if (!pin || defId !== pageLayer || value === null || !Number.isFinite(value)) return null;
+  return pinLine(pin.name, fmt(value), mode);
 }

@@ -1,5 +1,6 @@
 /** Routage pur des pages d'entrée (lot G, spec §5) : aucun accès au DOM. */
 import { withView, withoutView } from "../geo/params";
+import type { Reading } from "../ui/tooltip";
 import { PAGES, type PageDef, type PageView } from "./registry";
 
 const HOME = PAGES[0]!; // l'accueil est toujours la première entrée
@@ -97,4 +98,19 @@ export function searchWithShownView(search: string, current: PageDef, next: Page
     if (v) s = withView(search, v.lon, v.lat, v.d);
   }
   return s === "?" ? "" : s;
+}
+
+/** Lecture épinglée d'une page (lot H) : son point nommé, origine « page » ; `null` sans épingle. */
+export function pinReading(p: PageDef): Reading | null {
+  return p.pin ? { lon: p.pin.lon, lat: p.pin.lat, name: p.pin.name, origin: "page" } : null;
+}
+
+/**
+ * Décision pure : que faire de l'épingle en arrivant sur `next`. Une page à épingle pose la sienne
+ * (elle remplace celle d'une ville ; reposée à l'identique si c'est déjà la sienne) ; sinon seule une
+ * épingle de page est levée — ville, tap et « ma position » restent.
+ */
+export function pagePinAction(currentOrigin: Reading["origin"] | null, next: PageDef): { clear: boolean; set: Reading | null } {
+  const set = pinReading(next);
+  return { clear: set === null && currentOrigin === "page", set };
 }

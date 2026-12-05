@@ -104,3 +104,15 @@ describe("canal R seul et interpolation temporelle (spec lot E §6.2)", () => {
     expect(sampleSource({ a, b, f: 0.5, grid, encoding: SQ }, 0, 0)).toBeCloseTo(25, 9);
   });
 });
+
+describe("sampleSource au pôle (lot H, Review Focus 2)", () => {
+  // Même grille 4×3 que plus haut, en canal R seul (stride 1, comme les valeurs des échéances).
+  const a = Uint8Array.from({ length: 12 }, (_, i) => px[i * 4]!);
+  it("(0, 90) et (123, 90) : valeur finie, la ligne nord", () => {
+    for (const lon of [0, 123]) {
+      const v = sampleSource({ a, b: null, f: 0, grid: G, encoding: LIN }, lon, 90);
+      expect(Number.isFinite(v)).toBe(true);
+    }
+    expect(sampleSource({ a, b: null, f: 0, grid: G, encoding: LIN }, 0, 90)).toBeCloseTo(lin(102), 9);
+  });
+});

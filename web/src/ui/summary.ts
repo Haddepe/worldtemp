@@ -32,6 +32,8 @@ export function setSummaryHidden(storage: Pick<Storage, "setItem" | "removeItem"
 export interface Summary {
   /** Affiche le résumé de `page` ; `notice` s'ajoute au texte (ex. reduced-motion). */
   show(page: PageDef, notice: string | null): void;
+  /** Ligne live d'une page à épingle (lot H) ; `null` la cache. `show` la remet à `null`. */
+  setLive(text: string | null): void;
   /** Ré-affiche le résumé et efface la mémoire du choix. */
   reveal(): void;
   /** `cb` est appelé à chaque affichage/masquage (recalcul du décalage du globe sur mobile). */
@@ -53,6 +55,19 @@ export function createSummary(storage: Storage | null, navigate?: (page: PageDef
   noticeEl.id = "summary-notice";
   noticeEl.hidden = true;
   text.after(noticeEl);
+  // Ligne live (lot H) juste après #summary-text, avant l'avis : réécrite à chaque image pendant la
+  // lecture, le DOM n'est touché que si le texte change.
+  const liveEl = document.createElement("p");
+  liveEl.id = "summary-live";
+  liveEl.hidden = true;
+  text.after(liveEl);
+  let live: string | null = null;
+  const setLive = (t: string | null): void => {
+    if (t === live) return;
+    live = t;
+    liveEl.textContent = t ?? "";
+    liveEl.hidden = t === null;
+  };
   let hidden = summaryHidden(storage); // repli mémoire si le stockage échoue
   let layout: (() => void) | null = null;
 
@@ -93,6 +108,7 @@ export function createSummary(storage: Storage | null, navigate?: (page: PageDef
       text.textContent = page.summary;
       noticeEl.textContent = notice ?? "";
       noticeEl.hidden = !notice;
+      setLive(null);
       moreBody.innerHTML = renderMoreBody(page);
       more.setAttribute("aria-labelledby", "more-title");
       document.title = page.title;
@@ -100,6 +116,7 @@ export function createSummary(storage: Storage | null, navigate?: (page: PageDef
       setMeta('link[rel="canonical"]', "href", SITE + pagePath(page));
       apply();
     },
+    setLive,
     reveal() {
       hidden = false;
       setSummaryHidden(storage, false);

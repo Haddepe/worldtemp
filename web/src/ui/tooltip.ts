@@ -19,7 +19,7 @@ export interface Reading {
   /** Nom du lieu (recherche), affiché au-dessus des valeurs. */
   name?: string;
   /** Origine d'une épingle : « ma position » n'apparaît jamais dans une capture (spec capture §2). */
-  origin?: "user" | "city" | "locate";
+  origin?: "user" | "city" | "locate" | "page";
 }
 
 /** Couche affichée à l'instant du curseur (spec lot E §6.2). */
@@ -120,6 +120,8 @@ export interface Tooltip {
   isPinned(): boolean;
   /** Épingle visible pour la capture (px CSS) ; `null` si rien d'épinglé, hors écran ou « ma position ». */
   pinned(): { x: number; y: number; text: string | null } | null;
+  /** Origine de la lecture épinglée (épingle de page, lot H) ; `null` si rien n'est épinglé. */
+  pinOrigin(): Reading["origin"] | null;
 }
 
 /**
@@ -274,6 +276,9 @@ export function createTooltip(els?: { tip: HTMLElement; marker: HTMLElement }): 
     pinned() {
       if (mode !== "pin" || !reading || !markerScreen || reading.origin === "locate") return null;
       return { x: markerScreen.x, y: markerScreen.y, text: tip.hidden ? null : tip.textContent };
+    },
+    pinOrigin() {
+      return mode === "pin" && reading ? reading.origin : null;
     },
   };
   return api;

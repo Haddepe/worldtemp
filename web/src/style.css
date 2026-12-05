@@ -358,6 +358,8 @@ html, body {
 #overlay:has(#capture-menu:not([hidden])) #summary { display: none; }
 #summary-notice { font-size: 0.8rem; line-height: 1.4; margin: 0 0 0.35rem; }
 #summary-notice[hidden] { display: none; }
+#summary #summary-live { color: var(--panel-fg); font-variant-numeric: tabular-nums; }
+#summary-live[hidden] { display: none; }
 #summary h1 { font-size: 0.95rem; margin: 0 0 0.25rem; }
 #summary p { font-size: 0.8rem; line-height: 1.4; margin: 0 0 0.35rem; color: var(--panel-muted); }
 #more-open {
@@ -371,7 +373,7 @@ html, body {
 #more-open:focus-visible, #summary-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media (max-width: 600px) {
   #summary { grid-column: 1 / -1; justify-self: stretch; max-width: none; }
-  #summary #summary-text, #summary #summary-notice { font-size: 0.85rem; }
+  #summary #summary-text, #summary #summary-notice, #summary #summary-live { font-size: 0.85rem; }
   #summary #summary-text { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 }
 

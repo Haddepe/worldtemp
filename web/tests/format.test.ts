@@ -3,7 +3,7 @@ import { parseForecast } from "../src/data/manifest";
 import { layerDef } from "../src/layers/registry";
 import {
   formatAgo, formatBanner, legendNote, legendTitle, formatOffset, formatReading, formatWhen, legendTicks, sourceLabel, formatWind, timelineLabel,
-  windDirection, compassPoint, forestLegend,
+  windDirection, compassPoint, forestLegend, pinLine,
 } from "../src/ui/format";
 import { forestLegendHtml } from "../src/ui/overlay";
 import { FORECAST } from "./fixtures";
@@ -150,4 +150,10 @@ describe("légende Forest — deux barres (spec forêt §7)", () => {
     expect(html).not.toContain("<img");
     expect(html).toContain("&lt;img src=x onerror=&quot;1&quot;&gt;");
   });
+});
+
+describe("pinLine — ligne live du résumé (lot H)", () => {
+  it("live : « right now »", () => expect(pinLine("North Pole", "−31 °C", "live")).toBe("North Pole, right now: −31 °C"));
+  it("instant choisi : « at the selected time »", () =>
+    expect(pinLine("North Pole", "−31 °C", "fixed")).toBe("North Pole, at the selected time: −31 °C"));
 });

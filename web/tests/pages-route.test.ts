@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { PAGES, pagePath, type PageDef } from "../src/pages/registry";
-import { bootAwaitsForest, pageForPath, pageDefaultsSearch, pageAfterLayerChange, pageAfterModeChange, searchForPageChange, searchForPageState, searchWithShownView } from "../src/pages/route";
+import { bootAwaitsForest, pagePinAction, pinReading, pageForPath, pageDefaultsSearch, pageAfterLayerChange, pageAfterModeChange, searchForPageChange, searchForPageState, searchWithShownView } from "../src/pages/route";
 
 const page = (slug: string) => PAGES.find((p) => p.slug === slug)!;
 
@@ -167,5 +167,31 @@ describe("bootAwaitsForest (revue finale M1)", () => {
     expect(bootAwaitsForest(pageDefaultsSearch("", page(""), false))).toBe(false); // accueil : température
     expect(bootAwaitsForest(pageDefaultsSearch("", page("temperature-map"), false))).toBe(false);
     expect(bootAwaitsForest(pageDefaultsSearch("?layer=rain", page("deforestation-map"), false))).toBe(false); // URL prioritaire
+  });
+});
+
+describe("épingle de page (lot H, Review Focus 3 et 4)", () => {
+  // Page fictive : aucune page réelle n'a encore d'épingle.
+  const pole: PageDef = { ...page("arctic-temperature-map"), slug: "test-pole", pin: { lon: 0, lat: 90, name: "North Pole" } };
+  const reading = { lon: 0, lat: 90, name: "North Pole", origin: "page" as const };
+
+  it("pinReading : lecture d'origine page, ou null sans épingle", () => {
+    expect(pinReading(pole)).toEqual(reading);
+    expect(pinReading(page("wind-map"))).toBeNull();
+  });
+  it("arrivée sur une page à épingle, rien d'épinglé : pose l'épingle", () => {
+    expect(pagePinAction(null, pole)).toEqual({ clear: false, set: reading });
+  });
+  it("épingle de page, page suivante sans épingle : levée", () => {
+    expect(pagePinAction("page", page("wind-map"))).toEqual({ clear: true, set: null });
+  });
+  it("épingle de ville, page suivante sans épingle : la ville reste", () => {
+    expect(pagePinAction("city", page("wind-map"))).toEqual({ clear: false, set: null });
+  });
+  it("épingle de ville, arrivée sur une page à épingle : la page la remplace", () => {
+    expect(pagePinAction("city", pole)).toEqual({ clear: false, set: reading });
+  });
+  it("épingle de page, même page : reposée à l'identique (idempotent)", () => {
+    expect(pagePinAction("page", pole)).toEqual({ clear: false, set: reading });
   });
 });
