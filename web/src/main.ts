@@ -432,7 +432,7 @@ async function boot(): Promise<void> {
   let userNoticeTimer: ReturnType<typeof setTimeout> | undefined;
   const windToggle = createToggle(ui.windToggle, (on) => {
     windOn = on;
-    // Sans couche, le vent décide de la page : /wind-map/ (allumé) ou l'accueil (éteint).
+    // Sans couche, le vent décide de la page (accueil ↔ /wind-map/), sauf sur une page sans couche dédiée, qui reste en place.
     const next = activeId === null ? pageAfterLayerChange(page, null, on) : page;
     if (next !== page) switchPage(next, null, true);
     else {

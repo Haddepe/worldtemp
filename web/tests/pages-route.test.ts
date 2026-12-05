@@ -69,6 +69,28 @@ describe("pageAfterLayerChange", () => {
   });
 });
 
+describe("pageAfterLayerChange — page sans couche autre que wind-map (lot H)", () => {
+  // Page fictive : la vraie global-wind-patterns arrive plus tard.
+  const gwp: PageDef = { ...page("wind-map"), slug: "x-wind", view: { lon: -35, lat: 25, d: 2.2 } };
+  it("sans couche, vent éteint ou allumé : la page garde son adresse (même objet)", () => {
+    expect(pageAfterLayerChange(gwp, null, false)).toBe(gwp);
+    expect(pageAfterLayerChange(gwp, null, true)).toBe(gwp);
+  });
+  it("choisir une couche quitte la page : température", () => {
+    expect(pageAfterLayerChange(gwp, "temp", false).slug).toBe("temperature-map");
+  });
+  it("wind-map reste soumise au vent : éteint, accueil", () => {
+    expect(pageAfterLayerChange(page("wind-map"), null, false).slug).toBe("");
+  });
+  it("vue affichée écrite en quittant la page, comme depuis une page régionale", () => {
+    const search = "?layer=none&wind=1&lon=-35&lat=25&d=2.2";
+    const shown = () => ({ lon: 10, lat: 20, d: 2 });
+    const region = searchWithShownView(search, page("sahara-dust-forecast"), page("temperature-map"), shown);
+    expect(region).toBe("?layer=none&wind=1&lon=-35&lat=25&d=2.2");
+    expect(searchWithShownView(search, gwp, page("temperature-map"), shown)).toBe(region);
+  });
+});
+
 describe("searchForPageChange", () => {
   it("retire layer et wind, garde la vue et le reste", () => {
     expect(searchForPageChange("?layer=rain&wind=1&labels=0&lon=1&lat=2&d=3")).toBe("?labels=0&lon=1&lat=2&d=3");

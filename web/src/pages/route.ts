@@ -39,6 +39,8 @@ export function bootAwaitsForest(defaultsSearch: string): boolean {
 /** Page cible après un changement de couche par l'utilisateur ; la page courante si elle ne change pas. */
 export function pageAfterLayerChange(current: PageDef, layer: string | null, windOn: boolean): PageDef {
   if (layer === null) {
+    // Page sans couche dédiée (hors wind-map) : le vent ne la fait pas quitter.
+    if (current.layer === null && current.slug !== "wind-map") return current;
     const slug = windOn ? "wind-map" : "";
     return current.slug === slug ? current : PAGES.find((p) => p.slug === slug) ?? HOME;
   }
