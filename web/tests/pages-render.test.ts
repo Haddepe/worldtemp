@@ -56,21 +56,22 @@ describe("rendu des pages (lot G, spec §4)", () => {
     for (const slug of page.related) expect(more).toContain(`href="/${slug}/"`);
     const nav = inner(out, "nav", "drawer-nav");
     for (const p of PAGES.slice(1)) expect(nav).toContain(`href="/${p.slug}/"`);
-    expect(nav.match(/href="/g)).toHaveLength(29);
+    expect(nav.match(/href="/g)).toHaveLength(30);
     const current = [...nav.matchAll(/<a href="([^"]*)" aria-current="page">/g)].map((m) => m[1]);
     expect(current).toEqual(page.slug === "" ? [] : [pagePath(page)]);
     expect(nav.match(/aria-current/g)?.length ?? 0).toBe(page.slug === "" ? 0 : 1);
   });
 
   it("une page autre que l'accueil : JSON-LD WebPage rattaché à l'application", () => {
-    const out = renderPageHtml(html, PAGES[4]!);
+    const rain = PAGES.find((p) => p.slug === "rain-map")!;
+    const out = renderPageHtml(html, rain);
     const ld = JSON.parse(out.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]!);
     expect(ld).toEqual({
       "@context": "https://schema.org",
       "@type": "WebPage",
-      name: PAGES[4]!.title,
+      name: rain.title,
       url: `${SITE}/rain-map/`,
-      description: PAGES[4]!.description,
+      description: rain.description,
       inLanguage: "en",
       image: `${SITE}/og/rain-map.jpg`,
       isPartOf: { "@type": "WebApplication", name: "GlobeLayers", url: `${SITE}/` },
@@ -137,6 +138,15 @@ describe("rendu des pages (lot G, spec §4)", () => {
     }
   });
 
+  it("global-wind-patterns : six <h3> et la figure dans le HTML statique", () => {
+    const page = PAGES.find((p) => p.slug === "global-wind-patterns")!;
+    const more = inner(renderPageHtml(html, page), "div", "more-body");
+    expect(more.match(/<h3>/g)).toHaveLength(6);
+    expect(more.match(/<figure class="more-figure">/g)).toHaveLength(1);
+    expect(more).toContain(`<figcaption>${esc(page.figure!.caption)}</figcaption>`);
+    for (const s of page.sections!) for (const para of s.paragraphs) expect(more).toContain(`<p>${esc(para)}</p>`);
+  });
+
   it("un gabarit sans un élément attendu lève", () => {
     expect(() => renderPageHtml(html.replace('id="drawer-nav"', 'id="x"'), PAGES[1]!)).toThrow();
     expect(() => renderPageHtml(html.replace("<title>", "<title>a</title><title>"), PAGES[1]!)).toThrow();
@@ -146,9 +156,9 @@ describe("rendu des pages (lot G, spec §4)", () => {
 describe("sitemap (lot G)", () => {
   const xml = renderSitemap(PAGES);
 
-  it("30 URL, l'accueil en premier, toutes avec barre finale", () => {
+  it("31 URL, l'accueil en premier, toutes avec barre finale", () => {
     const locs = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]!);
-    expect(locs).toHaveLength(30);
+    expect(locs).toHaveLength(31);
     expect(locs[0]).toBe(`${SITE}/`);
     expect(locs).toEqual(PAGES.map((p) => SITE + pagePath(p)));
     for (const loc of locs) expect(loc.endsWith("/"), loc).toBe(true);

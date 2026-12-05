@@ -13,14 +13,14 @@ const textes = (p: PageDef) => [p.title, p.description, p.h1, p.summary, p.menuL
 ];
 
 describe("registre des pages — lot G", () => {
-  it("30 pages, slugs uniques, accueil en tête", () => {
-    expect(PAGES).toHaveLength(30);
+  it("31 pages, slugs uniques, accueil en tête", () => {
+    expect(PAGES).toHaveLength(31);
     expect(PAGES[0]!.kind).toBe("home");
-    expect(new Set(PAGES.map((p) => p.slug)).size).toBe(30);
-    expect(PAGES.filter((p) => p.kind === "layer")).toHaveLength(10);
+    expect(new Set(PAGES.map((p) => p.slug)).size).toBe(31);
+    expect(PAGES.filter((p) => p.kind === "layer")).toHaveLength(11);
     expect(PAGES.filter((p) => p.kind === "region")).toHaveLength(19);
     for (const s of ["snow-map", "alps-snow-forecast", "rocky-mountains-snow-forecast", "japan-snow-forecast", "deforestation-map", "amazon-deforestation-map", "borneo-deforestation-map", "congo-basin-deforestation-map",
-      "europe-temperature-map", "north-pole-temperature", "scandinavia-snow-forecast", "himalaya-snow-forecast", "pyrenees-snow-forecast"]) expect(PAGES.some((p) => p.slug === s), s).toBe(true);
+      "europe-temperature-map", "north-pole-temperature", "global-wind-patterns", "scandinavia-snow-forecast", "himalaya-snow-forecast", "pyrenees-snow-forecast"]) expect(PAGES.some((p) => p.slug === s), s).toBe(true);
     expect(SITE).toBe("https://globelayers.com");
   });
 
@@ -33,7 +33,7 @@ describe("registre des pages — lot G", () => {
       expect(p.description.length, p.slug).toBeGreaterThanOrEqual(80);
       expect(p.description.length, p.slug).toBeLessThanOrEqual(160);
     }
-    expect(new Set(PAGES.map((p) => p.title)).size).toBe(30);
+    expect(new Set(PAGES.map((p) => p.title)).size).toBe(31);
   });
 
   it("Read more : 150–300 mots (600–1 100 avec sections), textes distincts", () => {
@@ -59,9 +59,9 @@ describe("registre des pages — lot G", () => {
     }
   });
 
-  it("vent forcé seulement pour vent, pression, ouragans, typhons", () => {
+  it("vent forcé seulement pour vent, cours sur les vents, pression, ouragans, typhons", () => {
     expect(PAGES.filter((p) => p.windForced).map((p) => p.slug)).toEqual([
-      "wind-map", "pressure-map", "atlantic-hurricane-map", "pacific-typhoon-map",
+      "wind-map", "global-wind-patterns", "pressure-map", "atlantic-hurricane-map", "pacific-typhoon-map",
     ]);
   });
 
@@ -97,6 +97,22 @@ describe("registre des pages — lot G", () => {
     expect(page("arctic-temperature-map").related).toContain("north-pole-temperature");
     expect(page("europe-heatwave-map").related).toContain("europe-temperature-map");
     expect(page("alps-snow-forecast").related).toContain("pyrenees-snow-forecast");
+    expect(page("wind-map").related).toContain("global-wind-patterns");
+  });
+
+  it("lot H : global-wind-patterns, page cours à vue propre, six sections et une figure", () => {
+    const p = PAGES.find((x) => x.slug === "global-wind-patterns")!;
+    expect(PAGES.findIndex((x) => x.slug === "global-wind-patterns")).toBe(PAGES.findIndex((x) => x.slug === "wind-map") + 1);
+    expect(p).toMatchObject({ kind: "layer", layer: null, windForced: true, view: { lon: -35, lat: 25, d: 2.2 } });
+    expect(p.h1).toBe("Global wind patterns explained");
+    expect(p.menuLabel).toBe("Wind patterns");
+    expect(p.related).toEqual(["wind-map", "pressure-map", "atlantic-hurricane-map", "sahara-dust-forecast"]);
+    expect(p.sections!.map((s) => s.heading)).toEqual([
+      "The three cells", "Trade winds and the doldrums", "The westerlies and the jet stream",
+      "Polar easterlies", "The Coriolis effect", "Seeing it on the globe",
+    ]);
+    expect(p.figure).toMatchObject({ src: "/figures/global-wind-patterns.svg", after: 0 });
+    expect(p.body).toHaveLength(1);
   });
 
   it("pagePath", () => {

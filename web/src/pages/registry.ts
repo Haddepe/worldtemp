@@ -99,7 +99,71 @@ export const PAGES: readonly PageDef[] = [
       "Press play on the timeline to see the next 48 hours in steps of 3 hours. The motion between steps is blended, so storms appear to travel rather than jump. If your device asks for reduced animation, the wind starts switched off, and you can turn it on with the Wind switch.",
     ],
     menuLabel: "Wind", ogImage: "/og/wind-map.jpg", ogAlt: "Animated wind streamlines on a 3D globe",
-    related: ["pressure-map", "atlantic-hurricane-map", "pacific-typhoon-map"],
+    related: ["global-wind-patterns", "pressure-map", "atlantic-hurricane-map", "pacific-typhoon-map"],
+  },
+  {
+    // Page « cours » (spec lot H §7) : vue propre sur l'Atlantique, jamais null, sinon c'est le globe de wind-map.
+    slug: "global-wind-patterns", kind: "layer", layer: null, windForced: true, view: { lon: -35, lat: 25, d: 2.2 },
+    title: "Global Wind Patterns Explained: Cells, Trade Winds, Westerlies",
+    description: "How the global wind belts work: Hadley, Ferrel and polar cells, trade winds, westerlies and the Coriolis effect, with a diagram and a live 3D wind globe.",
+    h1: "Global wind patterns explained",
+    summary: "Live animated wind over the Atlantic, from the steady trade winds near the tropics to the stormy westerlies further north. Open Read more for a short lesson on why the planet's winds blow in belts, with a diagram.",
+    body: [
+      "Wind is air moving from one place to another, and on the scale of the whole planet two things drive it. The first is uneven heating: the sun warms the tropics far more than the poles, so warm air rises near the equator while cold, dense air sinks near the poles, and the atmosphere keeps carrying heat towards the poles. The second is the rotation of the Earth, which turns moving air sideways. Together they split the winds of each hemisphere into a few broad belts that blow in a fairly regular direction.",
+    ],
+    figure: {
+      src: "/figures/global-wind-patterns.svg",
+      alt: "Diagram of the three-cell model of the global circulation. In each hemisphere a Hadley, a Ferrel and a polar cell of rising and sinking air sit side by side, with low pressure at the equator and near 60 degrees, high pressure near 30 degrees and at the poles, and the trade winds, westerlies and polar easterlies blowing at the surface.",
+      caption: "The idealised three-cell model. Left: a side view from pole to pole, with the ground on the left and height increasing to the right, up to the dashed line about 10 to 15 kilometres up; the loops show air rising, moving and sinking. Right: the surface winds seen on a map with north at the top. H marks high pressure, L low pressure.",
+      width: 560, height: 650, after: 0,
+    },
+    sections: [
+      {
+        heading: "The three cells",
+        paragraphs: [
+          "Scientists describe the average circulation of each hemisphere with three loops of moving air, called cells. Each one turns like a slow conveyor belt: air rises in one place, flows at high altitude, sinks somewhere else and returns along the ground.",
+          "The Hadley cell covers the tropics, from the equator to about 30 degrees of latitude. Heated air rises near the equator, spreads towards the pole 10 to 15 kilometres up, cools and sinks around 30 degrees. Sinking air warms as it is compressed and becomes very dry, which is why many great deserts, such as the Sahara and the Australian outback, lie near this latitude.",
+          "The polar cell is the smallest. Very cold air sinks over the pole, spreads outwards near the ground and rises again near 60 degrees, where it meets milder air. Between the two, from about 30 to 60 degrees, lies the Ferrel cell. Heating does not drive it directly: it turns like a gear wheel between its neighbours, and in the real atmosphere passing storms constantly break it up.",
+          "Where air rises, pressure at the ground is low and clouds and rain are common, along the equator and near 60 degrees. Where air sinks, pressure is high and skies are often clear, near 30 degrees, a belt sailors called the horse latitudes, and over the poles.",
+        ],
+      },
+      {
+        heading: "Trade winds and the doldrums",
+        paragraphs: [
+          "Near the ground, the Hadley cell sends air back towards the equator, from the high pressure near 30 degrees to the low pressure at the equator. The rotation of the Earth bends it westwards, so it comes from the north-east in the northern hemisphere and from the south-east in the southern hemisphere. These are the trade winds, named in the age of sail for the reliable route they gave across the oceans.",
+          "The trade winds of both hemispheres meet in the Intertropical Convergence Zone, or ITCZ. There the air rises in towering thunderclouds and the surface wind is often weak and changeable, which is why sailors called this belt the doldrums. The ITCZ follows the sun, moving north in July and south in January, and over land it swings further, bringing the rainy seasons of West Africa and the Asian monsoon.",
+        ],
+      },
+      {
+        heading: "The westerlies and the jet stream",
+        paragraphs: [
+          "Between about 30 and 60 degrees, surface air moves towards the pole and is bent eastwards. The result is the westerlies, which come mainly from the south-west in the northern hemisphere and from the north-west in the southern hemisphere. They carry weather from west to east, so a storm over the Atlantic often reaches Europe a day or two later.",
+          "The westerlies are far less regular than the trade winds, full of the lows and highs that make mid-latitude weather so changeable. About 9 to 12 kilometres up, a narrow ribbon of very fast air called the jet stream runs along the boundary between cold polar air and warmer air. It can exceed 200 kilometres per hour and meanders in large waves that steer the storms below. In the southern oceans, with little land in the way, the westerlies are so strong that sailors named them the Roaring Forties.",
+        ],
+      },
+      {
+        heading: "Polar easterlies",
+        paragraphs: [
+          "Around the poles, cold dense air flows away from the polar high towards about 60 degrees. Turned by the rotation of the Earth, it arrives from the east: these are the polar easterlies. They are weaker and less steady than the trade winds, especially in the Arctic, where land and sea make the pattern messy. Where they meet the westerlies, cold and mild air collide along the polar front, the birthplace of many mid-latitude storms.",
+        ],
+      },
+      {
+        heading: "The Coriolis effect",
+        paragraphs: [
+          "Why does air not blow straight from high to low pressure? Because the ground underneath is turning. A point on the equator travels at about 1,670 kilometres per hour as the Earth spins, while a point near a pole barely moves. Air crossing the planet keeps its own motion, so seen from the ground its path seems to curve. This apparent deflection is the Coriolis effect.",
+          "In the northern hemisphere moving air is turned to the right, and in the southern hemisphere to the left. The effect is zero at the equator and strongest at the poles. It explains why the trade winds come from the east, why the westerlies come from the west, and why large storms spin anticlockwise around a low in the northern hemisphere and clockwise in the southern. It is far too weak to decide which way water drains from a sink.",
+        ],
+      },
+      {
+        heading: "Seeing it on the globe",
+        paragraphs: [
+          "The globe opens over the Atlantic with the animated wind switched on. Look for the steady, almost parallel streaks blowing from the north-east between West Africa and the Caribbean: the trade winds. Follow them south to where the flow turns weak and patchy near the ITCZ. Then look north of about 35 degrees, where the lines bend into swirls moving east: the westerlies and their storms.",
+          "In class, ask students to find each belt and estimate its latitude, then compare with the diagram. Drag the slider to step through the next 48 hours and watch the westerly storms travel while the trade winds hardly change. Open the pressure map to find the high near the Azores, and turn the globe to the southern oceans to check that the pattern is mirrored. Remember that the three cells are an average: on any real day there are waves, monsoons and storms, and that difference is a good start for discussion.",
+        ],
+      },
+    ],
+    menuLabel: "Wind patterns", ogImage: OG, ogAlt: "Animated wind over the Atlantic on a 3D globe, with the trade winds and the westerlies",
+    related: ["wind-map", "pressure-map", "atlantic-hurricane-map", "sahara-dust-forecast"],
   },
   {
     slug: "cloud-map", kind: "layer", layer: "clouds", windForced: false, view: null,

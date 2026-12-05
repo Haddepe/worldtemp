@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 650" width="560" height="650" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="24">
+  <title id="t">The three-cell model of the global wind circulation</title>
+  <desc id="d">Side view from the North Pole to the South Pole with three cells of rising and sinking air in each hemisphere: Hadley from the equator to 30 degrees, Ferrel from 30 to 60 degrees, polar from 60 degrees to the pole. Pressure at the ground is low at the equator and near 60 degrees, high near 30 degrees and at the poles. On the right, a map view of the surface winds: north-east and south-east trade winds in the tropics, westerlies from south-west in the north and from north-west in the south, and polar easterlies near the poles.</desc>
+  <defs>
+    <marker id="ma" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+    <marker id="mg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4ade80"/></marker>
+    <marker id="mv" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4b5fd"/></marker>
+  </defs>
+
+  <rect width="560" height="650" rx="12" fill="#121a28"/>
+  <g fill="#e8edf4" font-weight="600" text-anchor="middle">
+    <text x="199" y="38">Side view</text>
+    <text x="428" y="38">Surface winds</text>
+  </g>
+  <g fill="#9aa3b2" text-anchor="end">
+    <text x="58" y="68">90°N</text>
+    <text x="58" y="158">60°N</text>
+    <text x="58" y="248">30°N</text>
+    <text x="58" y="338">0°</text>
+    <text x="58" y="428">30°S</text>
+    <text x="58" y="518">60°S</text>
+    <text x="58" y="608">90°S</text>
+  </g>
+  <g font-weight="700" text-anchor="middle" stroke-width="2.5">
+    <circle cx="80" cy="60" r="16" fill="#121a28" stroke="#60a5fa"/><text x="80" y="68" fill="#60a5fa" stroke="none">H</text>
+    <circle cx="80" cy="150" r="16" fill="#121a28" stroke="#f87171"/><text x="80" y="158" fill="#f87171" stroke="none">L</text>
+    <circle cx="80" cy="240" r="16" fill="#121a28" stroke="#60a5fa"/><text x="80" y="248" fill="#60a5fa" stroke="none">H</text>
+    <circle cx="80" cy="330" r="16" fill="#121a28" stroke="#f87171"/><text x="80" y="338" fill="#f87171" stroke="none">L</text>
+    <circle cx="80" cy="420" r="16" fill="#121a28" stroke="#60a5fa"/><text x="80" y="428" fill="#60a5fa" stroke="none">H</text>
+    <circle cx="80" cy="510" r="16" fill="#121a28" stroke="#f87171"/><text x="80" y="518" fill="#f87171" stroke="none">L</text>
+    <circle cx="80" cy="600" r="16" fill="#121a28" stroke="#60a5fa"/><text x="80" y="608" fill="#60a5fa" stroke="none">H</text>
+  </g>
+  <rect x="100" y="56" width="8" height="548" rx="2" fill="#8b6b4a"/>
+  <line x1="290" y1="56" x2="290" y2="604" stroke="#9aa3b2" stroke-width="2" stroke-dasharray="6 6"/>
+  <g fill="none" stroke-width="4">
+    <rect x="122" y="75" width="154" height="60" rx="26" stroke="#c4b5fd"/>
+    <rect x="122" y="165" width="154" height="60" rx="26" stroke="#4ade80"/>
+    <rect x="122" y="255" width="154" height="60" rx="26" stroke="#fbbf24"/>
+    <rect x="122" y="345" width="154" height="60" rx="26" stroke="#fbbf24"/>
+    <rect x="122" y="435" width="154" height="60" rx="26" stroke="#4ade80"/>
+    <rect x="122" y="525" width="154" height="60" rx="26" stroke="#c4b5fd"/>
+  </g>
+  <g fill="#c4b5fd">
+    <path d="M160 127L160 143L174 135z"/>
+    <path d="M268 112L284 112L276 98z"/>
+    <path d="M174 67L174 83L160 75z"/>
+    <path d="M114 98L130 98L122 112z"/>
+  </g>
+  <g fill="#4ade80">
+    <path d="M160 157L160 173L174 165z"/>
+    <path d="M268 188L284 188L276 202z"/>
+    <path d="M174 217L174 233L160 225z"/>
+    <path d="M114 202L130 202L122 188z"/>
+  </g>
+  <g fill="#fbbf24">
+    <path d="M160 307L160 323L174 315z"/>
+    <path d="M268 292L284 292L276 278z"/>
+    <path d="M174 247L174 263L160 255z"/>
+    <path d="M114 278L130 278L122 292z"/>
+  </g>
+  <g fill="#fbbf24">
+    <path d="M160 337L160 353L174 345z"/>
+    <path d="M268 368L284 368L276 382z"/>
+    <path d="M174 397L174 413L160 405z"/>
+    <path d="M114 382L130 382L122 368z"/>
+  </g>
+  <g fill="#4ade80">
+    <path d="M160 487L160 503L174 495z"/>
+    <path d="M268 472L284 472L276 458z"/>
+    <path d="M174 427L174 443L160 435z"/>
+    <path d="M114 458L130 458L122 472z"/>
+  </g>
+  <g fill="#c4b5fd">
+    <path d="M160 517L160 533L174 525z"/>
+    <path d="M268 548L284 548L276 562z"/>
+    <path d="M174 577L174 593L160 585z"/>
+    <path d="M114 562L130 562L122 548z"/>
+  </g>
+  <g font-weight="600" text-anchor="middle">
+    <text x="205" y="113" fill="#c4b5fd">Polar</text>
+    <text x="205" y="203" fill="#4ade80">Ferrel</text>
+    <text x="205" y="293" fill="#fbbf24">Hadley</text>
+    <text x="205" y="383" fill="#fbbf24">Hadley</text>
+    <text x="205" y="473" fill="#4ade80">Ferrel</text>
+    <text x="205" y="563" fill="#c4b5fd">Polar</text>
+  </g>
+  <text x="220" y="339" fill="#e8edf4" text-anchor="middle" font-weight="600">ITCZ</text>
+  <rect x="304" y="60" width="252" height="540" rx="8" fill="#1a2436"/>
+  <g stroke="#9aa3b2" stroke-width="1.5" stroke-dasharray="4 5">
+    <line x1="304" y1="150" x2="556" y2="150"/>
+    <line x1="304" y1="240" x2="556" y2="240"/>
+    <line x1="304" y1="420" x2="556" y2="420"/>
+    <line x1="304" y1="510" x2="556" y2="510"/>
+  </g>
+  <line x1="304" y1="330" x2="556" y2="330" stroke="#e8edf4" stroke-width="2" stroke-dasharray="8 5"/>
+
+  <g stroke-width="5" stroke-linecap="round" fill="none">
+    <line x1="372" y1="93" x2="326" y2="117" stroke="#c4b5fd" marker-end="url(#mv)"/>
+    <line x1="326" y1="215" x2="370" y2="175" stroke="#4ade80" marker-end="url(#mg)"/>
+    <line x1="370" y1="265" x2="326" y2="305" stroke="#fbbf24" marker-end="url(#ma)"/>
+    <line x1="370" y1="395" x2="326" y2="355" stroke="#fbbf24" marker-end="url(#ma)"/>
+    <line x1="326" y1="445" x2="370" y2="485" stroke="#4ade80" marker-end="url(#mg)"/>
+    <line x1="372" y1="567" x2="326" y2="543" stroke="#c4b5fd" marker-end="url(#mv)"/>
+  </g>
+
+  <g fill="#e8edf4">
+    <text x="388" y="101">Polar</text><text x="388" y="127">easterlies</text>
+    <text x="388" y="191">Westerlies</text><text x="388" y="217" fill="#9aa3b2">(from SW)</text>
+    <text x="388" y="281">NE trade</text><text x="388" y="307">winds</text>
+    <text x="388" y="371">SE trade</text><text x="388" y="397">winds</text>
+    <text x="388" y="461">Westerlies</text><text x="388" y="487" fill="#9aa3b2">(from NW)</text>
+    <text x="388" y="551">Polar</text><text x="388" y="577">easterlies</text>
+  </g>
+  <g fill="#9aa3b2" text-anchor="middle">
+    <text x="199" y="634">height →</text>
+    <text x="430" y="634">map, north up</text>
+  </g>
+</svg>
