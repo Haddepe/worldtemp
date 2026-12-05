@@ -92,6 +92,7 @@ docs/
     specs/2026-09-06-navigation-design.md     # zoom ancré sur l'altitude, pincement, tooltip, fondu (spec 4 lot A)
     specs/2026-09-12-layers-design.md         # 7 couches scalaires, pipeline à deux sources, manifeste v2 (spec 4 lot B1)
     specs/2026-10-24-landing-pages-design.md  # lot G : 16 pages couche/région indexables, résumé, tiroir ☰ (exécutée, merge `964b001`)
+    specs/2026-12-05-growth-monetization-strategy.md  # stratégie : GlobeLayers projet principal, audience mesurée, croissance avant pub, backlog de pages (pas de code)
     plans/2026-08-30-pipeline-gfs.md          # plan d'exécution (12 tâches)
     plans/2026-09-02-globe-heatmap.md         # plan d'exécution (10 tâches)
     plans/2026-09-05-tiles.md                 # plan d'exécution (20 tâches)
@@ -583,6 +584,8 @@ L'arbre des phases et leurs critères d'acceptation : `docs/PLAN.md`.
 | **Lot R5b : 404 Hansen — dalle listée absente seulement si elle ne peut cacher de forêt (R6), sinon repli `lossyear` v1.11 (R7), sinon erreur** *(2026-10-31, rulings pendant T4)* | Les listes officielles annoncent des dalles qui renvoient 404 ; les traiter toutes comme vides aurait pu effacer une forêt sans bruit (contraire à l'exigence « jamais de trou silencieux »). 4 dalles forestières concernées : pertes 2001–2023 seulement, inscrit au manifeste |
 | **Lot R5b : Forest joignable sans manifeste météo, démarrage météo sans attendre la forêt** *(2026-10-31 ruling R8 ; 2026-11-01 revue finale M1)* | Le jeu forêt ne dépend pas de GFS. Inversement, attendre manifeste + index forêt (deux requêtes en série, jusqu'à 20 s si R2 est lent) aurait retardé l'accueil température : attente seulement si l'URL demande Forest |
 | **Lot R5b, exécution : plafond du bundle relevé de 189,03 à 195,28 Ko gzip (+6,25 Ko)** *(2026-11-01, mesuré au build de la vague de correction)* | Code d'une couche d'un genre nouveau (tuiles) : manifeste et chargeur forêt, lecteur du tooltip, LUT 256 × 2, légende double, capture, frise masquée, plus les textes des 4 pages embarqués (même raison qu'aux lots G et R5a). Un `import()` dynamique ferait attendre le premier choix de Forest |
+| **On reste sur GFS : pas de mise à jour horaire, pas de bandeau « next run », pas de modèle payant** *(2026-11-22, décision utilisateur)* | Impression de données « mises à jour toutes les 4–5 h » : le pipeline tourne bien chaque heure, mais GFS ne publie que 4 runs par jour (cycle + 3 h 55 → 03:55, 09:55, 15:55, 21:55 UTC ; GEFS-chem cycle + 5 h 55) et le front interpole déjà entre échéances de 3 h. Aucun modèle mondial gratuit ne tourne chaque heure (ECMWF, WeatherNext : 4 cycles, publiés plus tard ; HRRR/RAP : Amérique du Nord). Payant : seul IBM GRAF est mondial horaire, sur devis entreprise ; Meteomatics, Tomorrow.io, Meteoblue, OpenWeather, Google Air Quality, IQAir sont des API par point, inutilisables pour une grille 1440 × 721 × 20 échéances. Bandeau « next in ~X h » conçu puis abandonné par l'utilisateur (« on laisse comme c'est ») ; ne pas reproposer sans demande |
+| **GlobeLayers devient le projet principal de l'utilisateur ; croissance d'abord, publicité au seuil de ≈ 5 000–10 000 visites humaines par mois, Premium plus tard** *(2026-12-05, décision utilisateur)* | Arbitrage avec pcsmithy.com (affiliation PC), mis en sommeil : sur 28 jours, GlobeLayers fait 81 clics Google pour 2 611 impressions (CTR 3,1 %, ×7 en 4 semaines) contre 13 pour 5 021 (0,26 %, plat). Ici une page de plus ne coûte aucune maintenance (données mises à jour par le pipeline), le coût fixe est ≈ 0 et les licences (NOAA domaine public, GeoNames et Hansen CC BY) autorisent la pub. Mais à ≈ 1 330 visites humaines par mois la pub rapporterait quelques dollars (estimation non mesurée : 2 à 8 $ pour 1 000 sessions) au prix des performances WebGL : P4 reste différée jusqu'au seuil. Pubs dans le texte des pages, jamais sur la carte ; Premium (modèle Windy), exports et widget payant seulement avec une audience récurrente. Revue commune des deux projets le **2027-03-01**. Détail, mesures et backlog : `docs/superpowers/specs/2026-12-05-growth-monetization-strategy.md` |
 
 ## 6. Problèmes rencontrés & solutions
 
@@ -837,7 +840,7 @@ Ordre recommandé le 2026-09-19 : D (livré) → E (livré) → F (livré) → f
 | P1 | Relief 3D géométrique (displacement map, phase 4) | Remplacé par un hillshade dans les tuiles (spec 3, choix assumé) | **Déconseillé** *(analyse 2026-09-19, estimation non mesurée)* : coût par image faible (une lecture de texture par sommet, patchs 32×32 / 16×16), mais canaux des tuiles `map` tous pris → nouveau jeu de tuiles (R2 déjà à 4,5 Go / 10, mémoire GPU `low` 96 Mo) ; maillage à densifier ; vent (1,002), fleuves (1,001), picking, étiquettes et horizon supposent une sphère lisse ; jupes 0,005 insuffisantes ; bénéfice visible seulement au limbe (caméra toujours à l'aplomb). Alternatives presque gratuites : P3, ou accentuer le hillshade par un uniform |
 | P2 | Rotation automatique quand l'utilisateur est inactif (phase 6) | Rien dans le code | Finition, après D–F |
 | P3 | ~~Halo d'atmosphère sur le pourtour (phase 6)~~ ✅ livré 2026-09-19 (`render/halo.ts`), avec un ciel étoilé procédural (`render/stars.ts`) | ~~Rien dans le code~~ | Finition peu coûteuse (un maillage, quelques lignes de shader), bon rapport effet/coût |
-| P4 | Emplacements publicitaires, monétisation (phase 6) | `#ad-slot` présent dans `index.html`, caché ; aucune régie | **Différé le 2026-10-03** : audience humaine quasi nulle (§5) ; à rouvrir quand Cloudflare Web Analytics montrera un trafic régulier |
+| P4 | Emplacements publicitaires, monétisation (phase 6) | `#ad-slot` présent dans `index.html`, caché ; aucune régie | **Différé le 2026-10-03** : audience humaine quasi nulle (§5) ; à rouvrir quand Cloudflare Web Analytics montrera un trafic régulier. **Seuil fixé le 2026-12-05 : ≈ 5 000–10 000 visites humaines par mois** (robots US « Unknown » exclus, mesure §9 du 2026-12-05), pubs dans le texte des pages, jamais sur la carte (§5, spec `2026-12-05-growth-monetization-strategy.md`) |
 
 **Dettes techniques encore ouvertes au 2026-10-03** : n° 30, 33, 34, 35, 38, 39, 40, 43, 44, 45, 46,
 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 63, 64, 65, 66, 67, 68 (n° 32, 36, 37 non relues depuis
@@ -846,6 +849,23 @@ Ordre recommandé le 2026-09-19 : D (livré) → E (livré) → F (livré) → f
 Lot G : n° 69 ; lot R5a (2026-10-31) : n° 70, 71 ; lot R5b (2026-11-01) : n° 73, 74 (n° 72 résolue par R5c) ; lot R5c (2026-11-07) : n° 75, 76, 77.
 
 ## 9. État actuel & prochaine action
+
+### 2026-12-05 — GlobeLayers projet principal ; audience mesurée ; stratégie croissance et monétisation
+
+- **Décision utilisateur** : GlobeLayers devient le projet principal, pcsmithy.com est mis en sommeil ; croissance avant publicité (§5, P4 en §8). Document de référence : `docs/superpowers/specs/2026-12-05-growth-monetization-strategy.md`.
+- **Google Search Console** (connecteur), 28 jours au 2026-12-05 : **2 611 impressions, 81 clics (CTR 3,1 %), position ≈ 32** (contre 999 / 29 / ≈ 48 au bilan du 2026-11-22) ; 60 jours : `/temperature-map/` 23 clics, accueil 22 (dont la requête de marque « globelayers », 12), `/arctic-temperature-map/` 11, `/humidity-map/` 9 (position 11), `/cloud-map/` 6. Mobile CTR 4,9 % contre 2 % sur ordinateur.
+- **Cloudflare Web Analytics** (GraphQL `rumPageloadEventsAdaptiveGroups`, `bot: 0`, 2026-11-07 → 12-05, données échantillonnées) : ≈ 2 240 visites, dont **≈ 910 robots non déclarés** (US, navigateur et OS « Unknown », accès direct) → **≈ 1 330 visites humaines** ; ≈ 10 chargements de page par visite (navigations internes) ; **Bing ≈ 190 visites contre Google ≈ 100** ; **`wayground.com` (quiz scolaires) : 90 visites le 2026-11-18 sur `/wind-map/`**, cause du pic de ce jour-là. La durée de visite n'est pas disponible.
+- **Volumes de recherche non mesurés** : l'API Bing Webmaster (`get_keyword_data`, `get_related_keywords`) rend 0 même pour « temperature map ». À faire dans Keyword Planner.
+- Embarque l'entrée du 2026-11-22 (3), restée non commitée jusqu'ici.
+- **Aucun code modifié** ; tests non relancés.
+- **Prochaine action :** valider le backlog de pages (§4.1 de la spec) avec les volumes Keyword Planner, puis brainstorming du premier lot (proposé : `north-pole-temperature`, `europe-temperature-map`, `global-wind-patterns` et les pages neige d'hiver, **avant janvier**) et du widget à intégrer. Revue commune des deux projets le **2027-03-01**.
+
+### 2026-11-22 (3) — Fraîcheur des données : on reste sur GFS
+
+- **Constat** (logs `pipeline.yml`, manifeste de prod) : 80 passages horaires sur 80 réussis ; une frise neuve n'arrive qu'aux runs GFS (≈ 03:55, 09:55, 15:55, 21:55 UTC, 4 à 6 min) et GEFS-chem (cycle + 5 h 55, ≈ 2 min) ; les autres passages durent ≈ 30 s (« rien de neuf : manifeste inchangé »). Le bandeau « updated … ago » remonte donc jusqu'à 6 h.
+- **Recherche** des modèles plus fréquents, gratuits et payants : décision « on reste sur GFS » (§5). Option bandeau « next in ~X h » conçue (`ui/format.ts::formatBanner`, table des délais par modèle) puis abandonnée par l'utilisateur, aucun spec écrit.
+- **Aucun code modifié** ; tests non relancés.
+- **Prochaine action :** inchangée — vers le 2026-12-06, exploration de `/rain-map/` par Bing et tenue de la hausse Google ; ensuite P2 (rotation automatique) ou dettes.
 
 ### 2026-11-22 (2) — Bilan des moteurs : impressions Google × 4, index Bing de 5 à 19 URLs
 
@@ -2033,7 +2053,9 @@ git rapporte le fichier entier comme modifié.
 
 ---
 
-**Dernière mise à jour :** 2026-11-22 (**bilan des moteurs** — Google : 999 impressions et 29 clics sur 28 jours, saut à partir du 13 nov. ; Bing : index de 5 à 19 URLs, `/rain-map/` renvoyée ; aucun code modifié)
+**Dernière mise à jour :** 2026-12-05 (**GlobeLayers projet principal** — 81 clics Google sur 28 jours, ≈ 1 330 visites humaines (≈ 910 robots « Unknown » exclus), croissance avant pub, seuil P4 fixé, backlog de pages ; spec `2026-12-05-growth-monetization-strategy.md` ; aucun code modifié)
+**Entrée précédente :** 2026-11-22 (**fraîcheur des données : on reste sur GFS** — 4 runs/jour, pas de mise à jour horaire ni de modèle payant, bandeau « next run » abandonné ; aucun code modifié)
+**Entrée précédente :** 2026-11-22 (**bilan des moteurs** — Google : 999 impressions et 29 clics sur 28 jours, saut à partir du 13 nov. ; Bing : index de 5 à 19 URLs, `/rain-map/` renvoyée ; aucun code modifié)
 **Entrée précédente :** 2026-11-22 (**audit Cloudflare Observability** — tarification au volume du 2026-12-01 sans impact : plan gratuit, ≈ 35 Ko/jour de journaux `worldtemp-cron` contre 0,5 Go/jour inclus ; aucun code modifié)
 **Entrée précédente :** 2026-11-07 (**lot R5c zoom forêt profond mergé `dc85b0c`** — niveau 9 partout, 266 archives WTPK (15,92 Go) sur Hugging Face, manifeste R2 étendu de `deep` ; 919 vitest + 405 pytest, bundle 197,09 Ko gzip)
 **Entrée précédente :** 2026-11-07 (**bilan des moteurs** — Google 25/25 URLs indexées, ≈ 16 impressions/jour ; Bing 5 URLs indexées, 23 URLs renvoyées)
