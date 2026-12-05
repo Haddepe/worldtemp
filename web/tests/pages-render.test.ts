@@ -88,6 +88,55 @@ describe("rendu des pages (lot G, spec §4)", () => {
     expect(JSON.parse(ld).name).toBe('A <b> & "c"');
   });
 
+  it("sections, figure et pin (lot H) : ordre, échappement, pin absent du HTML", () => {
+    const fake: PageDef = {
+      ...PAGES[1]!,
+      sections: [{ heading: "A <b>", paragraphs: ["x & y"] }],
+      figure: { src: "/figures/t.svg", alt: 'alt "q"', caption: "cap", width: 800, height: 450, after: 0 },
+      pin: { lon: 12.345, lat: 67.891, name: "Spot" },
+    };
+    const out = renderMoreBody(fake);
+    const fig = '<figure class="more-figure"><img src="/figures/t.svg" alt="alt &quot;q&quot;" width="800" height="450" loading="lazy" decoding="async"><figcaption>cap</figcaption></figure>';
+    const ordre = [
+      '<h2 id="more-title">',
+      `<p>${esc(fake.body[0]!)}</p>`,
+      fig,
+      `<p>${esc(fake.body[1]!)}</p>`,
+      "<h3>A &lt;b&gt;</h3><p>x &amp; y</p>",
+      '<ul class="more-related"',
+    ].map((s) => out.indexOf(s));
+    expect(ordre.every((i) => i >= 0)).toBe(true);
+    expect([...ordre].sort((a, b) => a - b)).toEqual(ordre);
+    expect(out).not.toContain("12.345");
+    expect(out).not.toContain("67.891");
+    expect(out).not.toContain("Spot");
+  });
+
+  it("figure.after au-delà du body : la figure suit le body", () => {
+    const fake: PageDef = {
+      ...PAGES[1]!,
+      figure: { src: "/figures/t.svg", alt: "a", caption: "c", width: 10, height: 5, after: 99 },
+    };
+    const out = renderMoreBody(fake);
+    const last = `<p>${esc(fake.body[fake.body.length - 1]!)}</p>`;
+    expect(out.indexOf("<figure")).toBe(out.indexOf(last) + last.length);
+  });
+
+  it("une page sans sections ni figure : rendu inchangé", () => {
+    for (const p of PAGES.filter((x) => !x.sections && !x.figure)) {
+      const ref =
+        `<h2 id="more-title">${esc(p.h1)}</h2>` +
+        p.body.map((b) => `<p>${esc(b)}</p>`).join("") +
+        `<ul class="more-related" aria-label="Related maps">` +
+        p.related.map((slug) => {
+          const q = PAGES.find((x) => x.slug === slug)!;
+          return `<li><a href="${pagePath(q)}">${esc(q.menuLabel)}</a></li>`;
+        }).join("") +
+        "</ul>";
+      expect(renderMoreBody(p), p.slug).toBe(ref);
+    }
+  });
+
   it("un gabarit sans un élément attendu lève", () => {
     expect(() => renderPageHtml(html.replace('id="drawer-nav"', 'id="x"'), PAGES[1]!)).toThrow();
     expect(() => renderPageHtml(html.replace("<title>", "<title>a</title><title>"), PAGES[1]!)).toThrow();

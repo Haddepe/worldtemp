@@ -5,6 +5,15 @@
 
 export interface PageView { lon: number; lat: number; d: number }
 
+/** Intertitre et paragraphes d'une section supplémentaire du « Read more ». */
+export interface PageSection { heading: string; paragraphs: string[] }
+
+/** Figure statique du « Read more » ; `after` = index du paragraphe de `body` qui la précède. */
+export interface PageFigure { src: string; alt: string; caption: string; width: number; height: number; after: number }
+
+/** Épingle de page (affichage seulement, jamais écrite dans l'URL ni dans le HTML statique). */
+export interface PagePin { lon: number; lat: number; name: string }
+
 export interface PageDef {
   /** "" pour l'accueil, sinon "temperature-map"… */
   slug: string;
@@ -21,12 +30,21 @@ export interface PageDef {
   summary: string;
   /** Paragraphes du « Read more », texte brut. */
   body: string[];
+  /** Sections après le body (pages longues). */
+  sections?: PageSection[];
+  figure?: PageFigure;
+  pin?: PagePin;
   menuLabel: string;
   /** Chemin absolu depuis la racine. */
   ogImage: string;
   ogAlt: string;
   /** Slugs liés, en fin de « Read more ». */
   related: string[];
+}
+
+/** Tous les paragraphes de la page : body puis sections. */
+export function pageParagraphs(p: PageDef): string[] {
+  return [...p.body, ...(p.sections ?? []).flatMap((s) => s.paragraphs)];
 }
 
 export const SITE = "https://globelayers.com";

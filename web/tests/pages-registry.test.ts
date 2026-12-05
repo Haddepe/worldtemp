@@ -1,10 +1,16 @@
 import { describe, expect, it } from "vitest";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { layerDef } from "../src/layers/registry";
-import { PAGES, SITE, pagePath, type PageDef } from "../src/pages/registry";
+import { PAGES, SITE, pagePath, pageParagraphs, type PageDef } from "../src/pages/registry";
 import { MAX_DISTANCE, MIN_DISTANCE } from "../src/render/scene";
 
-const mots = (p: PageDef) => p.body.join(" ").split(/\s+/).filter(Boolean).length;
-const textes = (p: PageDef) => [p.title, p.description, p.h1, p.summary, p.menuLabel, p.ogAlt, ...p.body];
+const mots = (p: PageDef) => pageParagraphs(p).join(" ").split(/\s+/).filter(Boolean).length;
+const textes = (p: PageDef) => [p.title, p.description, p.h1, p.summary, p.menuLabel, p.ogAlt, ...p.body,
+  ...(p.sections ?? []).flatMap((s) => [s.heading, ...s.paragraphs]),
+  ...(p.figure ? [p.figure.alt, p.figure.caption] : []),
+  ...(p.pin ? [p.pin.name] : []),
+];
 
 describe("registre des pages — lot G", () => {
   it("25 pages, slugs uniques, accueil en tête", () => {
@@ -29,12 +35,12 @@ describe("registre des pages — lot G", () => {
     expect(new Set(PAGES.map((p) => p.title)).size).toBe(25);
   });
 
-  it("Read more : 150 à 300 mots, textes distincts", () => {
+  it("Read more : 150–300 mots (600–1 100 avec sections), textes distincts", () => {
     for (const p of PAGES) {
-      expect(mots(p), p.slug).toBeGreaterThanOrEqual(150);
-      expect(mots(p), p.slug).toBeLessThanOrEqual(300);
+      expect(mots(p), p.slug).toBeGreaterThanOrEqual(p.sections ? 600 : 150);
+      expect(mots(p), p.slug).toBeLessThanOrEqual(p.sections ? 1100 : 300);
     }
-    const tous = PAGES.flatMap((p) => p.body);
+    const tous = PAGES.flatMap(pageParagraphs);
     expect(new Set(tous).size).toBe(tous.length);
   });
 
@@ -65,6 +71,19 @@ describe("registre des pages — lot G", () => {
       expect(Math.abs(p.view.lon), p.slug).toBeLessThanOrEqual(180);
       expect(p.view.d, p.slug).toBeGreaterThanOrEqual(MIN_DISTANCE);
       expect(p.view.d, p.slug).toBeLessThanOrEqual(MAX_DISTANCE);
+    }
+  });
+
+  it("figure : fichier sous /figures/ présent ; pin : coordonnées valides", () => {
+    for (const p of PAGES) {
+      if (p.figure) {
+        expect(p.figure.src.startsWith("/figures/"), p.slug).toBe(true);
+        expect(existsSync(join(__dirname, "..", "public", p.figure.src)), p.slug).toBe(true);
+      }
+      if (p.pin) {
+        expect(Math.abs(p.pin.lat), p.slug).toBeLessThanOrEqual(90);
+        expect(Math.abs(p.pin.lon), p.slug).toBeLessThanOrEqual(180);
+      }
     }
   });
 
