@@ -144,6 +144,8 @@ describe("createTooltip — épingle (relecture finale lot F, F2 et F4)", () => 
   it("épingle de page : pinOrigin « page » et visible dans la capture (contrairement à « ma position »)", () => {
     const t = createTooltip(fakeEls());
     expect(t.pinOrigin()).toBeNull();
+    // Point en (0°, 0°), face à la caméra de test : `pinned()` exige un point visible ; seul le nom
+    // compte ici, la position réelle du pôle n'a pas d'importance pour l'origine.
     t.setReading({ lon: 0, lat: 0, name: "North Pole", origin: "page" }, "pin");
     t.update(camera(), 400, 400);
     expect(t.pinOrigin()).toBe("page");

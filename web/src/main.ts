@@ -1081,8 +1081,10 @@ async function boot(): Promise<void> {
       windToggle.setOn(windOn);
     }
     history.replaceState(history.state, "", pagePath(p) + searchForPageState(location.search, p, layer, windOn, windDefault(p)));
+    // Lu avant `activate`, qui met `activeId` à jour dès son entrée.
+    const sameLayer = layer === activeId;
     void (async () => {
-      if (layer !== activeId) await activate(layer, false);
+      if (!sameLayer) await activate(layer, false);
       if (windChanged) await applyWind();
     })();
     const lon = Number(q.get("lon"));
@@ -1101,6 +1103,9 @@ async function boot(): Promise<void> {
     summary.show(p, pageNotice(p, location.search));
     drawer.setCurrent(p);
     syncPagePin(p);
+    // `show` vient d'effacer la ligne live : même couche, `activate` ne relancera pas `applyTime`,
+    // qui la recalcule (sinon elle manquerait jusqu'à la prochaine échéance ou au rafraîchissement).
+    if (p.pin && sameLayer) applyTime();
   };
   navigate = (target) => {
     const url = pagePath(target) + searchWithShownView(searchForPageChange(location.search), page, target, shownView);
