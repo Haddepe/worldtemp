@@ -162,7 +162,7 @@ export const PAGES: readonly PageDef[] = [
         ],
       },
     ],
-    menuLabel: "Wind patterns", ogImage: OG, ogAlt: "Animated wind over the Atlantic on a 3D globe, with the trade winds and the westerlies",
+    menuLabel: "Wind patterns", ogImage: "/og/global-wind-patterns.jpg", ogAlt: "Animated wind over the Atlantic on a 3D globe, with the trade winds and the westerlies",
     related: ["wind-map", "pressure-map", "atlantic-hurricane-map", "sahara-dust-forecast"],
   },
   {
@@ -300,7 +300,7 @@ export const PAGES: readonly PageDef[] = [
       "Summer reverses the role of the sea. Inland areas such as the Spanish plateau, the Po Valley and the Hungarian plain heat up far more by day than the coasts, then cool more at night. Move the slider across a full day to compare the swing of the interior with the steadier seaside.",
       "On calm winter nights cold air drains into valleys and basins and can stay trapped under warmer air for days. The grid of 0.25 degrees, about 28 kilometres, mostly smooths away these inversions, and it blends mountain summits with their valleys, so the Alps look milder on the map than on their peaks. For hot spells, the heatwave page linked below gives a closer view.",
     ],
-    menuLabel: "Europe", ogImage: OG, ogAlt: "Europe temperature on a 3D globe, from the Atlantic to Russia",
+    menuLabel: "Europe", ogImage: "/og/europe-temperature-map.jpg", ogAlt: "Europe temperature on a 3D globe, from the Atlantic to Russia",
     related: ["europe-heatwave-map", "temperature-map", "alps-snow-forecast", "scandinavia-snow-forecast"],
   },
   {
@@ -397,7 +397,7 @@ export const PAGES: readonly PageDef[] = [
       "From late September to mid-March the sun stays below the horizon, so there is no daily cycle and the value changes only when air masses move. Around Christmas, when many people wonder how cold it is up there, the pole is deep in this polar night. The forecast is renewed four times a day, with 48 hours ahead in 3-hour steps.",
     ],
     pin: { lon: 0, lat: 90, name: "North Pole" },
-    menuLabel: "North Pole now", ogImage: OG, ogAlt: "Temperature at the North Pole seen from above on a 3D globe",
+    menuLabel: "North Pole now", ogImage: "/og/north-pole-temperature.jpg", ogAlt: "Temperature at the North Pole seen from above on a 3D globe",
     related: ["arctic-temperature-map", "antarctica-temperature-map", "snow-map"],
   },
   {
@@ -492,7 +492,7 @@ export const PAGES: readonly PageDef[] = [
       "Cold spells bring a different picture. When frigid air flows over the open water of the Baltic Sea or the Gulf of Bothnia, it picks up moisture and forms bands of sea-effect snow that can dump heavy local amounts on the Swedish and Finnish coasts. Look for narrow stripes of strong colour on the downwind shore.",
       "In the far north the season is long: snow can arrive in October and stay into May, and Depth mode shows the cover that builds up through the polar night. Snowfall is converted from forecast precipitation at about one centimetre per millimetre of water. On a 0.25 degree grid, about 28 kilometres, fjords and narrow valleys are smoothed out, so amounts at one place can differ from the map.",
     ],
-    menuLabel: "Scandinavia snow", ogImage: OG, ogAlt: "Snowfall forecast over Scandinavia on a 3D globe",
+    menuLabel: "Scandinavia snow", ogImage: "/og/scandinavia-snow-forecast.jpg", ogAlt: "Snowfall forecast over Scandinavia on a 3D globe",
     related: ["snow-map", "alps-snow-forecast", "europe-temperature-map"],
   },
   {
@@ -508,7 +508,7 @@ export const PAGES: readonly PageDef[] = [
       "The western end works differently. In winter, low-pressure systems moving east from the Mediterranean and the Middle East, known as western disturbances, bring the main snowfalls to the Karakoram, Kashmir, Ladakh and Himachal Pradesh. Use the slider to follow a band of snow advancing from Afghanistan towards the western ranges.",
       "Treat the numbers with care. On a 0.25 degree grid, about 28 kilometres, peaks above 8,000 metres and valleys thousands of metres lower are averaged into one smooth surface, so the model never sees the real height of the range. Totals use a 10:1 ratio, one millimetre of water for about one centimetre of snow, and they describe broad patterns, not conditions on a given pass or summit.",
     ],
-    menuLabel: "Himalaya snow", ogImage: OG, ogAlt: "Snowfall forecast over the Himalaya on a 3D globe",
+    menuLabel: "Himalaya snow", ogImage: "/og/himalaya-snow-forecast.jpg", ogAlt: "Snowfall forecast over the Himalaya on a 3D globe",
     related: ["snow-map", "japan-snow-forecast", "india-air-quality-map"],
   },
   {
@@ -524,7 +524,7 @@ export const PAGES: readonly PageDef[] = [
       "On the map, compare the colour on each side of the crest as a storm passes, and check whether the heaviest snow sits towards the Atlantic end or the Mediterranean end. The Temperature layer helps too: the range lies far enough south that rain often falls in the valleys while the summits turn white.",
       "The Pyrenees are a narrow chain, and on a 0.25 degree grid, about 28 kilometres, the model has only a few cells across them. Valleys, crest and both slopes are blended together, so amounts at a given resort can be very different. Snowfall is derived from forecast precipitation with a 10:1 ratio, one millimetre of water for about one centimetre of snow.",
     ],
-    menuLabel: "Pyrenees snow", ogImage: OG, ogAlt: "Snowfall forecast over the Pyrenees on a 3D globe",
+    menuLabel: "Pyrenees snow", ogImage: "/og/pyrenees-snow-forecast.jpg", ogAlt: "Snowfall forecast over the Pyrenees on a 3D globe",
     related: ["snow-map", "alps-snow-forecast", "europe-temperature-map"],
   },
   {
