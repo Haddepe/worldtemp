@@ -731,6 +731,7 @@ que par un test : ce sont eux qui se reproduisent.)*
 | 2026-10-31 | feat/snow — lot R5a : couche neige à deux modes (Snowfall cumulé 10:1 depuis le run, Depth SNOD), source dérivée `gfs_snow` isolée, reprise exacte, 4 pages + images OG (spec `2026-10-31-snow-design.md`, plan `2026-10-31-snow.md` 8 tâches, subagent-driven ; revue finale « prêt à merger avec retouches légères » + vague de correction) | ✅ mergé `72ad975` | merge à suivre | 811 vitest (68 fichiers) ; 318 passed / 12 skipped pytest local |
 | 2026-11-01 | feat/forest — lot R5b : couche Forest (Hansen GFC v1.12, couvert 2000 ≥ 30 % + pertes 2001–2024 par année) en tuiles jusqu'au niveau 8 sous ±30°, 7 ailleurs (21 086 tuiles, 3,795 Go sur R2), tooltip, légende double, capture, 4 pages + images OG (spec `2026-10-31-forest-design.md`, plan `2026-10-31-forest.md` 9 tâches, subagent-driven ; revue finale « prêt à merger avec corrections » + vague de correction) | ✅ mergé | `47af1b3` | 881 vitest (70 fichiers) ; 392 passed / 17 skipped pytest local ; bundle 195,28 Ko gzip |
 | 2026-11-07 | feat/forest-deep — lot R5c : zoom forêt profond, niveau 9 partout (+ 8 hors tropiques) en 266 archives WTPK (117 615 tuiles, 15,92 Go) sur Hugging Face, manifeste R2 étendu de `deep`, caméra plus basse sous Forest et remontée en vol (spec `2026-11-07-forest-deep-zoom-design.md`, plan 7 tâches subagent-driven) | ✅ mergé | `dc85b0c` | 919 vitest (72 fichiers) ; 405 passed / 17 skipped pytest local ; bundle 197,09 Ko gzip |
+| 2026-12-05 | feat/growth-pages-h — lot H : six pages de croissance (`north-pole-temperature` à valeur live épinglée, `europe-temperature-map`, `global-wind-patterns` avec sections et schéma SVG, `scandinavia-`, `himalaya-`, `pyrenees-snow-forecast`), champs `sections`/`figure`/`pin`, bascule du vent sans quitter une page sans couche, 6 images OG (spec `2026-12-05-growth-pages-lot1-design.md`, plan 7 tâches subagent-driven ; revue finale opus : 0 critique, 0 important) | ✅ mergé | `3367ee7` | 959 vitest (72 fichiers) ; bundle 202,90 Ko gzip |
 
 ## 8. Dette technique connue
 
@@ -829,7 +830,7 @@ Ordre recommandé le 2026-09-19 : D (livré) → E (livré) → F (livré) → f
 | **E — curseur temporel** | Prévisions : plusieurs échéances GFS, curseur ou animation sur 24–48 h (ligne R3) | Plus grosse valeur d'usage (la photo de l'instant devient un outil de prévision) ; le plus lourd : pipeline multi-échéances, volume R2, préchargement, interface | ✅ **livré 2026-09-27** (merge `9339e47`) : frise f003→f060 (pas 3 h) par run, curseur live/fixed avec lecture, fondu GPU entre échéances |
 | **F — recherche et localisation** | Recherche de ville, bouton « ma position » (ligne R4) | Peu coûteux : `geo/places.json` porte déjà 7 332 villes | ✅ **livré 2026-09-26** (merge `98928fd`) : ~138 500 villes GeoNames de détail, recherche hors ligne, « ma position », vol animé |
 | **G — pages de référencement par couche** (chantier audience ③) | Pages statiques indexables par couche (« temperature map », « dust forecast »…), peut-être par grande ville, image Open Graph par couche (ligne R8) | Search Console : page unique indexée, 0 impression en 28 jours ; il faut des pages qui répondent à des recherches réelles (§5 du 2026-10-03) | ✅ **livré 2026-10-24** (merge `964b001`) — 8 pages couche + 8 région, tiroir ☰, 16 images OG ; sitemap renvoyé à Google et Bing le 2026-10-24 ; reste : indexation demandée page par page dans Google, puis suivi des impressions (critère : 17 URLs indexées, impressions non nulles sous 4–6 semaines) |
-| **H — premier lot de pages de croissance** (stratégie 2026-12-05 §4.1) | 6 pages : `north-pole-temperature` (valeur live épinglée), `europe-temperature-map`, `global-wind-patterns` (cours + schéma SVG), `scandinavia-`, `himalaya-`, `pyrenees-snow-forecast` ; champs `sections`/`figure`/`pin` ; spec `2026-12-05-growth-pages-lot1-design.md` | Croissance avant pub (seuil 5–10 k visites humaines/mois) ; pages neige avant le pic de janvier | 🟢 prêt à merger (2026-12-05, `feat/growth-pages-h`) ; suite du backlog §4.1 de la stratégie (US, humidité, qualité de l'air) avec les volumes Keyword Planner, puis widget |
+| **H — premier lot de pages de croissance** (stratégie 2026-12-05 §4.1) | 6 pages : `north-pole-temperature` (valeur live épinglée), `europe-temperature-map`, `global-wind-patterns` (cours + schéma SVG), `scandinavia-`, `himalaya-`, `pyrenees-snow-forecast` ; champs `sections`/`figure`/`pin` ; spec `2026-12-05-growth-pages-lot1-design.md` | Croissance avant pub (seuil 5–10 k visites humaines/mois) ; pages neige avant le pic de janvier | ✅ **livré 2026-12-05** (merge `3367ee7`) ; suite du backlog §4.1 de la stratégie (US, humidité, qualité de l'air) avec les volumes Keyword Planner, puis widget |
 
 **Hors plan d'origine, manquant sur un site public**
 
@@ -861,13 +862,15 @@ Lot G : n° 69 ; lot R5a (2026-10-31) : n° 70, 71 ; lot R5b (2026-11-01) : n° 
 
 ## 9. État actuel & prochaine action
 
-### 2026-12-05 (2) — Lot H : six pages de croissance, prêt à merger
+### 2026-12-05 (2) — Lot H : six pages de croissance, mergé (`3367ee7`) et poussé
+
+- **Merge** `3367ee7` sur `master` (959 vitest verts sur le résultat), puis push : la CI déploie et envoie les 31 URLs par IndexNow.
 
 - **Brainstorming → conception → plan** le même jour : spec `docs/superpowers/specs/2026-12-05-growth-pages-lot1-design.md` (relue par un « constructeur » : 2 contradictions avec le code corrigées), plan `docs/superpowers/plans/2026-12-05-growth-pages-lot1.md` (7 tâches, subagent-driven, ledger git-ignoré `.superpowers/sdd/2026-12-05-growth-pages-lot1/`), commit `f298e1c`. Décisions utilisateur et choix de Claude en §5.
 - **Code** sur `feat/growth-pages-h` : champs `sections`/`figure`/`pin` (`e0c4abd`), bascule du vent sur une page sans couche (`9db4165`), épingle de page et ligne live (`f1465cd`, correctif de revue `2a5b8dc`, §6), cinq pages (`dfb01f0`), `global-wind-patterns` + schéma SVG (`9e6fdce`), images OG (`cc2b371`), retouches de texte de l'utilisateur (`807190e`). Chaque tâche relue ; revue finale opus : **prêt à merger, 0 critique, 0 important**, mineurs en dette n° 78.
 - **Validation Brave** (`vite preview` :5173, accord utilisateur) : au pôle l'épingle et la ligne live affichent −7,0 °C ; +24 h → « at the selected time » −17,1 °C ; passer à Clouds mène à `/cloud-map/` et masque ligne et épingle, le retour les rend ; couper le vent sur `global-wind-patterns` garde la page ; schéma lisible à 360 px ; cadrage Europe de l'Islande à l'Oural.
 - **Tests** : 959 vitest (72 fichiers), `tsc --noEmit` propre ; bundle 202,90 Ko gzip (contre 197,09 au lot R5c) ; sitemap à 31 URLs.
-- **Prochaine action :** merger `feat/growth-pages-h` (push = déploiement + IndexNow des 31 URLs), renvoyer le sitemap à Google ; au bilan des moteurs suivant (vers le 2026-12-19), impressions des six pages et tenue de `/arctic-temperature-map/`, `/europe-heatwave-map/`, `/wind-map/` ; ensuite volumes Keyword Planner pour le lot suivant, puis brainstorming du widget.
+- **Prochaine action :** vérifier le déploiement (CI verte, les 6 pages en 200, IndexNow), renvoyer le sitemap à Google ; au bilan des moteurs suivant (vers le 2026-12-19), impressions des six pages et tenue de `/arctic-temperature-map/`, `/europe-heatwave-map/`, `/wind-map/` ; ensuite volumes Keyword Planner pour le lot suivant, puis brainstorming du widget.
 
 ### 2026-12-05 — GlobeLayers projet principal ; audience mesurée ; stratégie croissance et monétisation
 
@@ -2072,7 +2075,8 @@ git rapporte le fichier entier comme modifié.
 
 ---
 
-**Dernière mise à jour :** 2026-12-05 (**lot H, six pages de croissance, prêt à merger** — `north-pole-temperature` à valeur live, `europe-temperature-map`, `global-wind-patterns` avec schéma, trois pages neige ; champs `sections`/`figure`/`pin` ; 959 vitest, bundle 202,90 Ko gzip)
+**Dernière mise à jour :** 2026-12-05 (**lot H mergé `3367ee7` et poussé** — six pages de croissance en production)
+**Entrée précédente :** 2026-12-05 (**lot H, six pages de croissance, prêt à merger** — `north-pole-temperature` à valeur live, `europe-temperature-map`, `global-wind-patterns` avec schéma, trois pages neige ; champs `sections`/`figure`/`pin` ; 959 vitest, bundle 202,90 Ko gzip)
 **Entrée précédente :** 2026-12-05 (**GlobeLayers projet principal** — 81 clics Google sur 28 jours, ≈ 1 330 visites humaines (≈ 910 robots « Unknown » exclus), croissance avant pub, seuil P4 fixé, backlog de pages ; spec `2026-12-05-growth-monetization-strategy.md` ; aucun code modifié)
 **Entrée précédente :** 2026-11-22 (**fraîcheur des données : on reste sur GFS** — 4 runs/jour, pas de mise à jour horaire ni de modèle payant, bandeau « next run » abandonné ; aucun code modifié)
 **Entrée précédente :** 2026-11-22 (**bilan des moteurs** — Google : 999 impressions et 29 clics sur 28 jours, saut à partir du 13 nov. ; Bing : index de 5 à 19 URLs, `/rain-map/` renvoyée ; aucun code modifié)
