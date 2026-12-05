@@ -144,6 +144,7 @@ function jpegSize(bytes: Uint8Array): { width: number; height: number } {
   throw new Error("no SOF marker");
 }
 
+
 describe("images de partage (spec site public §6)", () => {
   it("og.jpg : JPEG 1200 × 630, ≤ 150 Ko", () => {
     const bytes = readFileSync(join(WEB, "public/og.jpg"));
@@ -162,6 +163,17 @@ describe("images de partage (spec site public §6)", () => {
   });
   it("_headers : /og/* en cache d'un jour", () => {
     expect(read("public/_headers")).toContain("/og/*\n  Cache-Control: public, max-age=86400\n");
+  });
+  it("_headers : /figures/* en cache d'un jour", () => {
+    expect(read("public/_headers")).toContain("/figures/*\n  Cache-Control: public, max-age=86400\n");
+  });
+  it("schéma global-wind-patterns.svg : < 30 000 octets, sans script ni référence externe", () => {
+    expect(readFileSync(join(WEB, "public/figures/global-wind-patterns.svg")).length).toBeLessThan(30_000);
+    const text = read("public/figures/global-wind-patterns.svg");
+    expect(text).toContain("<svg");
+    expect(text).not.toMatch(/<script/i);
+    expect(text).not.toContain('href="http');
+    expect(text.includes("\r")).toBe(false);
   });
   it("apple-touch-icon.png : PNG 180 × 180", () => {
     const bytes = readFileSync(join(WEB, "public/apple-touch-icon.png"));

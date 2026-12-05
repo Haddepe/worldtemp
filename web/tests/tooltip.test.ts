@@ -141,6 +141,25 @@ describe("createTooltip — épingle (relecture finale lot F, F2 et F4)", () => 
     behind.update(camera(), 400, 400);
     expect(behind.pinned()).toBeNull();
   });
+  it("épingle de page : pinOrigin « page » et visible dans la capture (contrairement à « ma position »)", () => {
+    const t = createTooltip(fakeEls());
+    expect(t.pinOrigin()).toBeNull();
+    // Point en (0°, 0°), face à la caméra de test : `pinned()` exige un point visible ; seul le nom
+    // compte ici, la position réelle du pôle n'a pas d'importance pour l'origine.
+    t.setReading({ lon: 0, lat: 0, name: "North Pole", origin: "page" }, "pin");
+    t.update(camera(), 400, 400);
+    expect(t.pinOrigin()).toBe("page");
+    expect(t.pinned()).toMatchObject({ text: "North Pole" });
+    t.setReading(null, "pin");
+    expect(t.pinOrigin()).toBeNull();
+  });
+  it("pinOrigin : null en survol, origine de la lecture épinglée sinon", () => {
+    const t = createTooltip(fakeEls());
+    t.setReading({ lon: 0, lat: 0, origin: "city" }, "hover");
+    expect(t.pinOrigin()).toBeNull();
+    t.setReading({ lon: 0, lat: 0, origin: "locate" }, "pin");
+    expect(t.pinOrigin()).toBe("locate");
+  });
   it("pinned : épingle sans texte (ni couche ni nom) → text null", () => {
     const t = createTooltip(fakeEls());
     t.setReading({ lon: 0, lat: 0, origin: "user" }, "pin");

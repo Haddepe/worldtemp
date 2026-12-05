@@ -92,6 +92,8 @@ export const STRINGS = {
   },
   pages: {
     windReducedMotion: "Reduced motion is on, so the animation is paused: switch on Wind to see the flow.",
+    pinLive: "right now",
+    pinFixed: "at the selected time",
   },
   sources: {
     gfs_0p25: "NOAA GFS 0.25°",

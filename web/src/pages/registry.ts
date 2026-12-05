@@ -5,6 +5,15 @@
 
 export interface PageView { lon: number; lat: number; d: number }
 
+/** Intertitre et paragraphes d'une section supplémentaire du « Read more ». */
+export interface PageSection { heading: string; paragraphs: string[] }
+
+/** Figure statique du « Read more » ; `after` = index du paragraphe de `body` qui la précède. */
+export interface PageFigure { src: string; alt: string; caption: string; width: number; height: number; after: number }
+
+/** Épingle de page (affichage seulement, jamais écrite dans l'URL ni dans le HTML statique). */
+export interface PagePin { lon: number; lat: number; name: string }
+
 export interface PageDef {
   /** "" pour l'accueil, sinon "temperature-map"… */
   slug: string;
@@ -21,12 +30,21 @@ export interface PageDef {
   summary: string;
   /** Paragraphes du « Read more », texte brut. */
   body: string[];
+  /** Sections après le body (pages longues). */
+  sections?: PageSection[];
+  figure?: PageFigure;
+  pin?: PagePin;
   menuLabel: string;
   /** Chemin absolu depuis la racine. */
   ogImage: string;
   ogAlt: string;
   /** Slugs liés, en fin de « Read more ». */
   related: string[];
+}
+
+/** Tous les paragraphes de la page : body puis sections. */
+export function pageParagraphs(p: PageDef): string[] {
+  return [...p.body, ...(p.sections ?? []).flatMap((s) => s.paragraphs)];
 }
 
 export const SITE = "https://globelayers.com";
@@ -81,7 +99,71 @@ export const PAGES: readonly PageDef[] = [
       "Press play on the timeline to see the next 48 hours in steps of 3 hours. The motion between steps is blended, so storms appear to travel rather than jump. If your device asks for reduced animation, the wind starts switched off, and you can turn it on with the Wind switch.",
     ],
     menuLabel: "Wind", ogImage: "/og/wind-map.jpg", ogAlt: "Animated wind streamlines on a 3D globe",
-    related: ["pressure-map", "atlantic-hurricane-map", "pacific-typhoon-map"],
+    related: ["global-wind-patterns", "pressure-map", "atlantic-hurricane-map", "pacific-typhoon-map"],
+  },
+  {
+    // Page « cours » (spec lot H §7) : vue propre sur l'Atlantique, jamais null, sinon c'est le globe de wind-map.
+    slug: "global-wind-patterns", kind: "layer", layer: null, windForced: true, view: { lon: -35, lat: 25, d: 2.2 },
+    title: "Global Wind Patterns Explained: Cells, Trade Winds, Westerlies",
+    description: "How the global wind belts work: Hadley, Ferrel and polar cells, trade winds, westerlies and the Coriolis effect, with a diagram and a live 3D wind globe.",
+    h1: "Global wind patterns explained",
+    summary: "Live animated wind over the Atlantic, from the steady trade winds near the tropics to the stormy westerlies further north. Open Read more for a short lesson on why the planet's winds blow in belts, with a diagram.",
+    body: [
+      "Wind is air moving from one place to another, and on the scale of the whole planet two things drive it. The first is uneven heating: the sun warms the tropics far more than the poles, so warm air rises near the equator while cold, dense air sinks near the poles, and the atmosphere keeps carrying heat towards the poles. The second is the rotation of the Earth, which turns moving air sideways. Together they split the winds of each hemisphere into a few broad belts that blow in a fairly regular direction.",
+    ],
+    figure: {
+      src: "/figures/global-wind-patterns.svg",
+      alt: "Diagram of the three-cell model of the global circulation. In each hemisphere a Hadley, a Ferrel and a polar cell of rising and sinking air sit side by side, with low pressure at the equator and near 60 degrees, high pressure near 30 degrees and at the poles, and the trade winds, westerlies and polar easterlies blowing at the surface.",
+      caption: "The idealised three-cell model. Left: a side view from pole to pole, with the ground on the left and height increasing to the right, up to the dashed line about 10 to 15 kilometres up; the loops show air rising, moving and sinking. Right: the surface winds seen on a map with north at the top. H marks high pressure, L low pressure.",
+      width: 560, height: 650, after: 0,
+    },
+    sections: [
+      {
+        heading: "The three cells",
+        paragraphs: [
+          "Scientists describe the average circulation of each hemisphere with three loops of moving air, called cells. Each one turns like a slow conveyor belt: air rises in one place, flows at high altitude, sinks somewhere else and returns along the ground.",
+          "The Hadley cell covers the tropics, from the equator to about 30 degrees of latitude. Heated air rises near the equator, spreads towards the pole 10 to 15 kilometres up, cools and sinks around 30 degrees. Sinking air warms as it is compressed and becomes very dry, which is why many great deserts, such as the Sahara and the Australian outback, lie near this latitude.",
+          "The polar cell is the smallest. Very cold air sinks over the pole, spreads outwards near the ground and rises again near 60 degrees, where it meets milder air. Between the two, from about 30 to 60 degrees, lies the Ferrel cell. Heating does not drive it directly: it turns like a gear wheel between its neighbours, and in the real atmosphere passing storms constantly break it up.",
+          "Where air rises, pressure at the ground is low and clouds and rain are common, along the equator and near 60 degrees. Where air sinks, pressure is high and skies are often clear. This happens over the poles and near 30 degrees, a belt sailors called the horse latitudes.",
+        ],
+      },
+      {
+        heading: "Trade winds and the doldrums",
+        paragraphs: [
+          "Near the ground, the Hadley cell sends air back towards the equator, from the high pressure near 30 degrees to the low pressure at the equator. The rotation of the Earth bends it westwards, so it comes from the north-east in the northern hemisphere and from the south-east in the southern hemisphere. These are the trade winds, named in the age of sail for the reliable route they gave across the oceans.",
+          "The trade winds of both hemispheres meet in the Intertropical Convergence Zone, or ITCZ. There the air rises in towering thunderclouds and the surface wind is often weak and changeable, which is why sailors called this belt the doldrums. The ITCZ follows the sun, moving north in July and south in January, and over land it swings further, bringing the rainy seasons of West Africa and the Asian monsoon.",
+        ],
+      },
+      {
+        heading: "The westerlies and the jet stream",
+        paragraphs: [
+          "Between about 30 and 60 degrees, surface air moves towards the pole and is bent eastwards. The result is the westerlies, which come mainly from the south-west in the northern hemisphere and from the north-west in the southern hemisphere. They carry weather from west to east, so a storm over the Atlantic often reaches Europe a day or two later.",
+          "The westerlies are far less regular than the trade winds, full of the lows and highs that make mid-latitude weather so changeable. About 9 to 12 kilometres up, a narrow ribbon of very fast air called the jet stream runs along the boundary between cold polar air and warmer air. It can exceed 200 kilometres per hour and meanders in large waves that steer the storms below. In the southern oceans, with little land in the way, the westerlies are so strong that sailors named them the Roaring Forties.",
+        ],
+      },
+      {
+        heading: "Polar easterlies",
+        paragraphs: [
+          "Around the poles, cold dense air flows away from the polar high towards about 60 degrees. Turned by the rotation of the Earth, it arrives from the east: these are the polar easterlies. They are weaker and less steady than the trade winds, especially in the Arctic, where land and sea make the pattern messy. Where they meet the westerlies, cold and mild air collide along the polar front, the birthplace of many mid-latitude storms.",
+        ],
+      },
+      {
+        heading: "The Coriolis effect",
+        paragraphs: [
+          "Why does air not blow straight from high to low pressure? Because the ground underneath is turning. A point on the equator travels at about 1,670 kilometres per hour as the Earth spins, while a point near a pole barely moves. Air crossing the planet keeps its own motion, so seen from the ground its path seems to curve. This apparent deflection is the Coriolis effect.",
+          "In the northern hemisphere moving air is turned to the right, and in the southern hemisphere to the left. The effect is zero at the equator and strongest at the poles. It explains why the trade winds come from the east, why the westerlies come from the west, and why large storms spin anticlockwise around a low in the northern hemisphere and clockwise in the southern. It is far too weak to decide which way water drains from a sink.",
+        ],
+      },
+      {
+        heading: "Seeing it on the globe",
+        paragraphs: [
+          "The globe opens over the Atlantic with the animated wind switched on. Look for the steady, almost parallel streaks blowing from the north-east between West Africa and the Caribbean: the trade winds. Follow them south to where the flow turns weak and patchy near the ITCZ. Then look north of about 35 degrees, where the lines bend into swirls moving east: the westerlies and their storms.",
+          "In class, ask students to find each belt and estimate its latitude, then compare with the diagram. Drag the slider to step through the next 48 hours and watch the westerly storms travel while the trade winds hardly change. Open the pressure map to find the high near the Azores, and turn the globe to the southern oceans to check that the pattern is mirrored. Remember that the three cells are an average: on any real day there are waves, monsoons and storms, and that difference is a good start for discussion.",
+        ],
+      },
+    ],
+    menuLabel: "Wind patterns", ogImage: "/og/global-wind-patterns.jpg", ogAlt: "Animated wind over the Atlantic on a 3D globe, with the trade winds and the westerlies",
+    related: ["wind-map", "pressure-map", "atlantic-hurricane-map", "sahara-dust-forecast"],
   },
   {
     slug: "cloud-map", kind: "layer", layer: "clouds", windForced: false, view: null,
@@ -194,7 +276,7 @@ export const PAGES: readonly PageDef[] = [
     view: { lon: 12, lat: 48, d: 1.8 },
     title: "Europe Heatwave Map: Temperature Forecast on a 3D Globe",
     description: "Europe heatwave map on a 3D globe: 2 m air temperature across the continent with a 48-hour forecast from NOAA GFS. Spot hot air masses early.",
-    h1: "Europe temperature and heatwave map",
+    h1: "Europe heatwave map",
     summary: "The globe is centred on Europe. Orange and red tones over the continent mark hot air masses; step through the next two days to see whether the heat is growing, shifting or fading.",
     body: [
       "This view is centred on Europe and shows the air temperature two metres above the ground, in degrees Celsius, from the NOAA GFS model. A heatwave is a spell of unusually high temperatures lasting several days, so the goal here is to recognise one forming.",
@@ -203,7 +285,23 @@ export const PAGES: readonly PageDef[] = [
       "Remember that the scale is in absolute temperature, not in comparison with the local average, and the grid is 0.25 degrees, so cities and valleys can be warmer than the map shows. The forecast is renewed four times a day.",
     ],
     menuLabel: "Europe heatwave", ogImage: "/og/europe-heatwave-map.jpg", ogAlt: "Europe temperature map on a 3D globe",
-    related: ["temperature-map", "pressure-map", "wind-map"],
+    related: ["temperature-map", "pressure-map", "wind-map", "europe-temperature-map"],
+  },
+  {
+    slug: "europe-temperature-map", kind: "region", layer: "temp", windForced: false,
+    view: { lon: 12, lat: 52, d: 1.9 },
+    title: "Europe Temperature Map: Live Forecast on a 3D Globe",
+    description: "Europe temperature map on a 3D globe: 2 m air temperature from Iceland to the Urals in every season, with a 48-hour forecast from NOAA GFS.",
+    h1: "Europe temperature map",
+    summary: "The globe is centred on Europe. Mild tones along the Atlantic coast and colder ones towards Russia show the contrast between west and east; slide through two days to watch day and night sweep across the continent.",
+    body: [
+      "This view frames Europe from Iceland and Portugal to the Urals and shows the air temperature two metres above the ground, in degrees Celsius, from the NOAA GFS model. It is meant for every season, not only for hot or cold spells.",
+      "The first pattern to look for is the gradient from south to north: the Mediterranean coasts are usually the warmest part of the map and northern Scandinavia the coldest. In winter a second contrast often matters more, from west to east. Air coming off the Atlantic, warmed by the North Atlantic Current, the extension of the Gulf Stream, keeps Ireland, Britain and western France mild, while Poland, Belarus and western Russia sit under much colder continental air.",
+      "Summer reverses the role of the sea. Inland areas such as the Spanish plateau, the Po Valley and the Hungarian plain heat up far more by day than the coasts, then cool more at night. Move the slider across a full day to compare the swing of the interior with the steadier seaside.",
+      "On calm winter nights cold air drains into valleys and basins and can stay trapped under warmer air for days. The grid of 0.25 degrees, about 28 kilometres, mostly smooths away these inversions, and it blends mountain summits with their valleys, so the Alps look milder on the map than on their peaks. For hot spells, the heatwave page linked below gives a closer view.",
+    ],
+    menuLabel: "Europe", ogImage: "/og/europe-temperature-map.jpg", ogAlt: "Europe temperature on a 3D globe, from the Atlantic to Russia",
+    related: ["europe-heatwave-map", "temperature-map", "alps-snow-forecast", "scandinavia-snow-forecast"],
   },
   {
     slug: "atlantic-hurricane-map", kind: "region", layer: "rain", windForced: true,
@@ -274,7 +372,7 @@ export const PAGES: readonly PageDef[] = [
     view: { lon: 0, lat: 89, d: 2.2 },
     title: "Arctic Temperature Map: North Pole Forecast on a 3D Globe",
     description: "Arctic temperature map on a 3D globe: 2 m air temperature around the North Pole and Greenland with a 48-hour forecast from NOAA GFS.",
-    h1: "Arctic and North Pole temperature map",
+    h1: "Arctic temperature map",
     summary: "The globe looks straight down on the North Pole. Cold air pools over Greenland and the frozen ocean, while the edges of the Arctic Ocean and northern Siberia show how fast conditions change.",
     body: [
       "This view looks down at the North Pole and shows the air temperature at two metres above the surface, in degrees Celsius, from the NOAA GFS model. Unlike Antarctica, the Arctic is an ocean covered in sea ice and surrounded by land.",
@@ -283,7 +381,24 @@ export const PAGES: readonly PageDef[] = [
       "Summer brings long days with constant sunlight and temperatures close to freezing over the ocean. The grid is 0.25 degrees, and each of the four daily runs covers 48 hours in 3-hour steps.",
     ],
     menuLabel: "Arctic", ogImage: "/og/arctic-temperature-map.jpg", ogAlt: "Arctic temperature seen from above the North Pole",
-    related: ["temperature-map", "antarctica-temperature-map", "pressure-map", "snow-map"],
+    related: ["temperature-map", "antarctica-temperature-map", "pressure-map", "snow-map", "north-pole-temperature"],
+  },
+  {
+    slug: "north-pole-temperature", kind: "region", layer: "temp", windForced: false,
+    view: { lon: 0, lat: 89, d: 1.6 },
+    title: "North Pole Temperature Right Now: Live Map on a 3D Globe",
+    description: "North Pole temperature right now on a 3D globe: live 2 m air temperature at 90°N over the Arctic sea ice, with a 48-hour forecast from NOAA GFS.",
+    h1: "North Pole temperature right now",
+    summary: "The globe looks down on the top of the world, and the live value at 90°N appears below and on the globe, from the latest NOAA GFS run. Move the slider to see how it changes over the next two days.",
+    body: [
+      "The geographic North Pole lies in the middle of the Arctic Ocean, on drifting sea ice a few metres thick with more than 4,000 metres of water beneath it. There is no land and no permanent weather station, so the value shown here is the estimate of the NOAA GFS model for the air two metres above the ice.",
+      "It is far less cold than the South Pole. The ice floats on an ocean that stays just below zero underneath, and that water gives off heat through cracks and thin ice. The South Pole, by contrast, stands on an ice sheet about 2,800 metres high. In winter the North Pole typically sits around minus 30 to minus 35 degrees, against about minus 60 at the South Pole, and in summer it hovers near freezing.",
+      "Winter also brings sudden thaws. When a deep storm over the North Atlantic pushes mild, moist air north, the temperature at the pole can jump by 30 degrees or more in a day or two and has come close to zero even in the middle of winter. On the globe such a surge appears as a tongue of lighter colour reaching up from the Atlantic side.",
+      "From late September until around the March equinox the sun stays below the horizon, so there is no daily cycle and the value changes only when air masses move. Around Christmas, when many people wonder how cold it is up there, the pole is deep in this polar night. The forecast is renewed four times a day, with 48 hours ahead in 3-hour steps.",
+    ],
+    pin: { lon: 0, lat: 90, name: "North Pole" },
+    menuLabel: "North Pole now", ogImage: "/og/north-pole-temperature.jpg", ogAlt: "Temperature at the North Pole seen from above on a 3D globe",
+    related: ["arctic-temperature-map", "antarctica-temperature-map", "snow-map"],
   },
   {
     slug: "amazon-rainfall-map", kind: "region", layer: "rain", windForced: false,
@@ -330,7 +445,7 @@ export const PAGES: readonly PageDef[] = [
       "At 0.25 degrees, about 28 kilometres, the model smooths the Alps into a gentle swell. Valleys and summits are blended together, so the map gives the broad picture, and values at an individual resort can be quite different. It is not a substitute for local mountain forecasts.",
     ],
     menuLabel: "Alps snow", ogImage: "/og/alps-snow-forecast.jpg", ogAlt: "Snowfall forecast over the Alps on a 3D globe",
-    related: ["snow-map", "rocky-mountains-snow-forecast", "japan-snow-forecast", "europe-heatwave-map"],
+    related: ["snow-map", "rocky-mountains-snow-forecast", "japan-snow-forecast", "europe-heatwave-map", "pyrenees-snow-forecast"],
   },
   {
     slug: "rocky-mountains-snow-forecast", kind: "region", layer: "snowfall", windForced: false,
@@ -363,6 +478,54 @@ export const PAGES: readonly PageDef[] = [
     ],
     menuLabel: "Japan snow", ogImage: "/og/japan-snow-forecast.jpg", ogAlt: "Snowfall forecast over Japan on a 3D globe",
     related: ["snow-map", "alps-snow-forecast", "rocky-mountains-snow-forecast", "pacific-typhoon-map"],
+  },
+  {
+    slug: "scandinavia-snow-forecast", kind: "region", layer: "snowfall", windForced: false,
+    view: { lon: 16, lat: 63, d: 1.5 },
+    title: "Scandinavia Snow Forecast: Snowfall Map on a 3D Globe",
+    description: "Scandinavia snow forecast on a 3D globe: expected snowfall in cm and snow depth over Norway, Sweden and Finland, with a 48-hour forecast from NOAA GFS.",
+    h1: "Scandinavia snow forecast map",
+    summary: "The globe is centred on Norway, Sweden and Finland. Snowfall mode adds up the new snow expected since the model run, often heaviest on the Norwegian mountains; Depth mode shows the cover that lasts for months in the north.",
+    body: [
+      "This view covers Scandinavia, from the Norwegian coast across the Scandinavian Mountains to Sweden, Finland and the Baltic Sea. In Snowfall mode, the default, the colours give the centimetres of fresh snow the NOAA GFS model expects, counted from the run hour printed in the legend, and they build up as the slider moves on. Set the Snowfall | Depth control to Depth to see the snow already lying on the ground.",
+      "The mountains decide where most of the snow falls. Moist westerly winds from the Atlantic, kept relatively mild by the North Atlantic Current, run into the Norwegian side of the range and unload on the high ground, while the coast itself often gets rain. Once the air has crossed the crest it is drier, so Sweden and Finland usually see lighter falls from the same storm.",
+      "Cold spells bring a different picture. When frigid air flows over the open water of the Baltic Sea or the Gulf of Bothnia, it picks up moisture and forms bands of sea-effect snow that can dump heavy local amounts on the Swedish and Finnish coasts. Look for narrow stripes of strong colour on the downwind shore.",
+      "In the far north the season is long: snow can arrive in October and stay into May, and Depth mode shows the cover that builds up through the polar night. Snowfall is converted from forecast precipitation at about one centimetre per millimetre of water. On a 0.25 degree grid, about 28 kilometres, fjords and narrow valleys are smoothed out, so amounts at one place can differ from the map.",
+    ],
+    menuLabel: "Scandinavia snow", ogImage: "/og/scandinavia-snow-forecast.jpg", ogAlt: "Snowfall forecast over Scandinavia on a 3D globe",
+    related: ["snow-map", "alps-snow-forecast", "europe-temperature-map"],
+  },
+  {
+    slug: "himalaya-snow-forecast", kind: "region", layer: "snowfall", windForced: false,
+    view: { lon: 84, lat: 30, d: 1.6 },
+    title: "Himalaya Snow Forecast: Snowfall Map on a 3D Globe",
+    description: "Himalaya snow forecast on a 3D globe: expected snowfall in cm and snow depth over the Himalaya and Karakoram, with a 48-hour forecast from NOAA GFS.",
+    h1: "Himalaya snow forecast map",
+    summary: "The globe is centred on the Himalaya and the Tibetan Plateau. Snowfall mode adds up the fresh snow expected since the model run; Depth mode shows the snow lying on the ranges from Kashmir to Bhutan.",
+    body: [
+      "This view looks at the Himalaya, the highest mountains on Earth, with the Karakoram to the north-west and the Tibetan Plateau behind them. Snowfall, the default mode, shows the centimetres of new snow the NOAA GFS model expects since the run hour given in the legend. The Snowfall | Depth switch beside the legend changes to Depth, the snow already on the ground.",
+      "The seasons here do not follow the European pattern. Much of the central and eastern Himalaya is driest in winter, under cold, stable air from Central Asia. Most of its precipitation comes with the summer monsoon, from June to September, when rain on the lower slopes turns to snow at high altitude. A summer snowfall map over Nepal or Sikkim can therefore show more colour than a winter one.",
+      "The western end works differently. In winter, low-pressure systems moving east from the Mediterranean and the Middle East, known as western disturbances, bring the main snowfalls to the Karakoram, Kashmir, Ladakh and Himachal Pradesh. Use the slider to follow a band of snow advancing from Afghanistan towards the western ranges.",
+      "Treat the numbers with care. On a 0.25 degree grid, about 28 kilometres, peaks above 8,000 metres and valleys thousands of metres lower are averaged into one smooth surface, so the model never sees the real height of the range. Totals use a 10:1 ratio, one millimetre of water for about one centimetre of snow, and they describe broad patterns, not conditions on a given pass or summit.",
+    ],
+    menuLabel: "Himalaya snow", ogImage: "/og/himalaya-snow-forecast.jpg", ogAlt: "Snowfall forecast over the Himalaya on a 3D globe",
+    related: ["snow-map", "japan-snow-forecast", "india-air-quality-map"],
+  },
+  {
+    slug: "pyrenees-snow-forecast", kind: "region", layer: "snowfall", windForced: false,
+    view: { lon: 0.5, lat: 42.7, d: 1.3 },
+    title: "Pyrenees Snow Forecast: Snowfall Map on a 3D Globe",
+    description: "Pyrenees snow forecast on a 3D globe: expected snowfall in cm and snow depth across France, Spain and Andorra, with a 48-hour forecast from NOAA GFS.",
+    h1: "Pyrenees snow forecast map",
+    summary: "The globe is centred on the Pyrenees between France and Spain. Snowfall mode adds up the new snow expected since the model run, Depth mode shows what already lies on the range; check which side each storm favours.",
+    body: [
+      "This view is centred on the Pyrenees, the range of some 430 kilometres that separates France from Spain, with Andorra in its eastern half. The default Snowfall mode adds up the fresh snow the NOAA GFS model expects, in centimetres since the run hour shown in the legend. Pick Depth on the Snowfall | Depth switch to see the snow left on the ground by earlier storms.",
+      "Which side gets the snow depends on where the wind comes from. A north-westerly flow off the Atlantic usually loads the French side and the western and central massifs, while the Spanish slopes stay drier in their shelter. The reverse happens with an easterly return flow from the Mediterranean, well known in Catalonia and Roussillon: it can bring heavy snow to the eastern Pyrenees, Andorra and the Catalan side while the French slopes further west see little.",
+      "On the map, compare the colour on each side of the crest as a storm passes, and check whether the heaviest snow sits towards the Atlantic end or the Mediterranean end. The Temperature layer helps too: the range lies far enough south that rain often falls in the valleys while the summits turn white.",
+      "The Pyrenees are a narrow chain, and on a 0.25 degree grid, about 28 kilometres, the model has only a few cells across them. Valleys, crest and both slopes are blended together, so amounts at a given resort can be very different. Snowfall is derived from forecast precipitation with a 10:1 ratio, one millimetre of water for about one centimetre of snow.",
+    ],
+    menuLabel: "Pyrenees snow", ogImage: "/og/pyrenees-snow-forecast.jpg", ogAlt: "Snowfall forecast over the Pyrenees on a 3D globe",
+    related: ["snow-map", "alps-snow-forecast", "europe-temperature-map"],
   },
   {
     slug: "deforestation-map", kind: "layer", layer: "forest", windForced: false, view: null,

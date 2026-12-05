@@ -71,9 +71,21 @@ export function renderMoreBody(page: PageDef): string {
     if (!p) throw new Error(`unknown related page: ${slug}`);
     return link(p, null);
   });
+  const fig = page.figure;
+  const figureHtml = fig
+    ? `<figure class="more-figure"><img src="${escapeHtml(fig.src)}" alt="${escapeHtml(fig.alt)}" width="${fig.width}" height="${fig.height}" loading="lazy" decoding="async"><figcaption>${escapeHtml(fig.caption)}</figcaption></figure>`
+    : "";
+  // La figure suit le paragraphe d'index `after` ; au-delà du body, elle clôt le body.
+  const body = page.body
+    .map((para, i) => `<p>${escapeHtml(para)}</p>` + (fig && i === Math.min(fig.after, page.body.length - 1) ? figureHtml : ""))
+    .join("");
+  const sections = (page.sections ?? [])
+    .map((s) => `<h3>${escapeHtml(s.heading)}</h3>` + s.paragraphs.map((para) => `<p>${escapeHtml(para)}</p>`).join(""))
+    .join("");
   return (
     `<h2 id="more-title">${escapeHtml(page.h1)}</h2>` +
-    page.body.map((para) => `<p>${escapeHtml(para)}</p>`).join("") +
+    body +
+    sections +
     `<ul class="more-related" aria-label="Related maps">${related.join("")}</ul>`
   );
 }
