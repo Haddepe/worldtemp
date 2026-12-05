@@ -144,6 +144,8 @@ function jpegSize(bytes: Uint8Array): { width: number; height: number } {
   throw new Error("no SOF marker");
 }
 
+const LOT_H_SANS_CAPTURE = ["europe-temperature-map", "north-pole-temperature", "scandinavia-snow-forecast", "himalaya-snow-forecast", "pyrenees-snow-forecast"];
+
 describe("images de partage (spec site public §6)", () => {
   it("og.jpg : JPEG 1200 × 630, ≤ 150 Ko", () => {
     const bytes = readFileSync(join(WEB, "public/og.jpg"));
@@ -153,7 +155,9 @@ describe("images de partage (spec site public §6)", () => {
   });
   it("image de chaque page d'entrée : JPEG 1200 × 630, ≤ 150 Ko, sous /og/ (accueil : og.jpg)", () => {
     for (const p of PAGES) {
-      expect(p.ogImage, p.slug).toBe(p.slug === "" ? "/og.jpg" : `/og/${p.slug}.jpg`);
+      // Lot H : les pages nouvelles gardent og.jpg jusqu'aux captures (tâche 6, qui retire cette exception).
+      const enAttente = LOT_H_SANS_CAPTURE.includes(p.slug);
+      expect(p.ogImage, p.slug).toBe(p.slug === "" || enAttente ? "/og.jpg" : `/og/${p.slug}.jpg`);
       const bytes = readFileSync(join(WEB, "public", p.ogImage));
       expect([bytes[0], bytes[1]], p.slug).toEqual([0xff, 0xd8]);
       expect(bytes.length, p.slug).toBeLessThanOrEqual(150_000);

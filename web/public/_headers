@@ -46,6 +46,9 @@
 /europe-heatwave-map/
   Cache-Control: public, max-age=0, must-revalidate
 
+/europe-temperature-map/
+  Cache-Control: public, max-age=0, must-revalidate
+
 /atlantic-hurricane-map/
   Cache-Control: public, max-age=0, must-revalidate
 
@@ -61,6 +64,9 @@
 /arctic-temperature-map/
   Cache-Control: public, max-age=0, must-revalidate
 
+/north-pole-temperature/
+  Cache-Control: public, max-age=0, must-revalidate
+
 /amazon-rainfall-map/
   Cache-Control: public, max-age=0, must-revalidate
 
@@ -74,6 +80,15 @@
   Cache-Control: public, max-age=0, must-revalidate
 
 /japan-snow-forecast/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/scandinavia-snow-forecast/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/himalaya-snow-forecast/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/pyrenees-snow-forecast/
   Cache-Control: public, max-age=0, must-revalidate
 
 /deforestation-map/

@@ -13,13 +13,14 @@ const textes = (p: PageDef) => [p.title, p.description, p.h1, p.summary, p.menuL
 ];
 
 describe("registre des pages — lot G", () => {
-  it("25 pages, slugs uniques, accueil en tête", () => {
-    expect(PAGES).toHaveLength(25);
+  it("30 pages, slugs uniques, accueil en tête", () => {
+    expect(PAGES).toHaveLength(30);
     expect(PAGES[0]!.kind).toBe("home");
-    expect(new Set(PAGES.map((p) => p.slug)).size).toBe(25);
+    expect(new Set(PAGES.map((p) => p.slug)).size).toBe(30);
     expect(PAGES.filter((p) => p.kind === "layer")).toHaveLength(10);
-    expect(PAGES.filter((p) => p.kind === "region")).toHaveLength(14);
-    for (const s of ["snow-map", "alps-snow-forecast", "rocky-mountains-snow-forecast", "japan-snow-forecast", "deforestation-map", "amazon-deforestation-map", "borneo-deforestation-map", "congo-basin-deforestation-map"]) expect(PAGES.some((p) => p.slug === s), s).toBe(true);
+    expect(PAGES.filter((p) => p.kind === "region")).toHaveLength(19);
+    for (const s of ["snow-map", "alps-snow-forecast", "rocky-mountains-snow-forecast", "japan-snow-forecast", "deforestation-map", "amazon-deforestation-map", "borneo-deforestation-map", "congo-basin-deforestation-map",
+      "europe-temperature-map", "north-pole-temperature", "scandinavia-snow-forecast", "himalaya-snow-forecast", "pyrenees-snow-forecast"]) expect(PAGES.some((p) => p.slug === s), s).toBe(true);
     expect(SITE).toBe("https://globelayers.com");
   });
 
@@ -32,7 +33,7 @@ describe("registre des pages — lot G", () => {
       expect(p.description.length, p.slug).toBeGreaterThanOrEqual(80);
       expect(p.description.length, p.slug).toBeLessThanOrEqual(160);
     }
-    expect(new Set(PAGES.map((p) => p.title)).size).toBe(25);
+    expect(new Set(PAGES.map((p) => p.title)).size).toBe(30);
   });
 
   it("Read more : 150–300 mots (600–1 100 avec sections), textes distincts", () => {
@@ -85,6 +86,17 @@ describe("registre des pages — lot G", () => {
         expect(Math.abs(p.pin.lon), p.slug).toBeLessThanOrEqual(180);
       }
     }
+  });
+
+  it("lot H : épingle du pôle seule, H1 retouchés, liens réciproques", () => {
+    const page = (slug: string) => PAGES.find((p) => p.slug === slug)!;
+    expect(PAGES.filter((p) => p.pin).map((p) => p.slug)).toEqual(["north-pole-temperature"]);
+    expect(page("north-pole-temperature").pin).toEqual({ lon: 0, lat: 90, name: "North Pole" });
+    expect(page("arctic-temperature-map").h1).toBe("Arctic temperature map");
+    expect(page("europe-heatwave-map").h1).toBe("Europe heatwave map");
+    expect(page("arctic-temperature-map").related).toContain("north-pole-temperature");
+    expect(page("europe-heatwave-map").related).toContain("europe-temperature-map");
+    expect(page("alps-snow-forecast").related).toContain("pyrenees-snow-forecast");
   });
 
   it("pagePath", () => {
