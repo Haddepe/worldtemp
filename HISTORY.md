@@ -870,7 +870,8 @@ Lot G : n° 69 ; lot R5a (2026-10-31) : n° 70, 71 ; lot R5b (2026-11-01) : n° 
 - **Code** sur `feat/growth-pages-h` : champs `sections`/`figure`/`pin` (`e0c4abd`), bascule du vent sur une page sans couche (`9db4165`), épingle de page et ligne live (`f1465cd`, correctif de revue `2a5b8dc`, §6), cinq pages (`dfb01f0`), `global-wind-patterns` + schéma SVG (`9e6fdce`), images OG (`cc2b371`), retouches de texte de l'utilisateur (`807190e`). Chaque tâche relue ; revue finale opus : **prêt à merger, 0 critique, 0 important**, mineurs en dette n° 78.
 - **Validation Brave** (`vite preview` :5173, accord utilisateur) : au pôle l'épingle et la ligne live affichent −7,0 °C ; +24 h → « at the selected time » −17,1 °C ; passer à Clouds mène à `/cloud-map/` et masque ligne et épingle, le retour les rend ; couper le vent sur `global-wind-patterns` garde la page ; schéma lisible à 360 px ; cadrage Europe de l'Islande à l'Oural.
 - **Tests** : 959 vitest (72 fichiers), `tsc --noEmit` propre ; bundle 202,90 Ko gzip (contre 197,09 au lot R5c) ; sitemap à 31 URLs.
-- **Prochaine action :** vérifier le déploiement (CI verte, les 6 pages en 200, IndexNow), renvoyer le sitemap à Google ; au bilan des moteurs suivant (vers le 2026-12-19), impressions des six pages et tenue de `/arctic-temperature-map/`, `/europe-heatwave-map/`, `/wind-map/` ; ensuite volumes Keyword Planner pour le lot suivant, puis brainstorming du widget.
+- **Déploiement vérifié** (run 47538059958, 5 jobs verts) : les 6 pages et `/figures/global-wind-patterns.svg` en 200, sitemap de prod à 31 `<loc>`, IndexNow « 31 URL(s) envoyée(s), HTTP 200 ». **Sitemap renvoyé à Google** par l'utilisateur dans Search Console (le connecteur GSC propose aussi `submit_sitemap`). Facultatif : demander l'indexation page par page (pages neige et pôle d'abord).
+- **Prochaine action :** au bilan des moteurs suivant (vers le 2026-12-19), impressions des six pages et tenue de `/arctic-temperature-map/`, `/europe-heatwave-map/`, `/wind-map/` ; ensuite volumes Keyword Planner pour le lot suivant, puis brainstorming du widget.
 
 ### 2026-12-05 — GlobeLayers projet principal ; audience mesurée ; stratégie croissance et monétisation
 
@@ -2075,7 +2076,8 @@ git rapporte le fichier entier comme modifié.
 
 ---
 
-**Dernière mise à jour :** 2026-12-05 (**lot H mergé `3367ee7` et poussé** — six pages de croissance en production)
+**Dernière mise à jour :** 2026-12-05 (**arrêt de session** — lot H en production vérifiée, IndexNow 31 URLs, sitemap renvoyé à Google)
+**Entrée précédente :** 2026-12-05 (**lot H mergé `3367ee7` et poussé** — six pages de croissance en production)
 **Entrée précédente :** 2026-12-05 (**lot H, six pages de croissance, prêt à merger** — `north-pole-temperature` à valeur live, `europe-temperature-map`, `global-wind-patterns` avec schéma, trois pages neige ; champs `sections`/`figure`/`pin` ; 959 vitest, bundle 202,90 Ko gzip)
 **Entrée précédente :** 2026-12-05 (**GlobeLayers projet principal** — 81 clics Google sur 28 jours, ≈ 1 330 visites humaines (≈ 910 robots « Unknown » exclus), croissance avant pub, seuil P4 fixé, backlog de pages ; spec `2026-12-05-growth-monetization-strategy.md` ; aucun code modifié)
 **Entrée précédente :** 2026-11-22 (**fraîcheur des données : on reste sur GFS** — 4 runs/jour, pas de mise à jour horaire ni de modèle payant, bandeau « next run » abandonné ; aucun code modifié)
